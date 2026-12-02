@@ -249,10 +249,54 @@
   .floor .tag{flex:0 0 44px;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:12px;font-weight:800;background:var(--accent-soft);color:var(--accent)}
   .floor.f3 .tag{background:var(--blue-soft);color:var(--blue)}
   .floor.f2 .tag{background:var(--amber-soft);color:var(--amber)}
+  .floor.fe .tag{background:var(--accent-soft);color:var(--accent)}
+  .floor.fc .tag{background:var(--rose-soft);color:var(--rose)}
   .floor .nm{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
   .floor .me{font-size:12px;color:var(--ink-3);margin-top:3px;line-height:1.4}
   .floor .me b{color:var(--ink-2);font-weight:700}
   .floor .chev{margin-left:auto;color:#c9c3b5}
+
+  /* ---------- today english ---------- */
+  #engSec{scroll-margin-top:78px}
+  .eng-sec{margin-top:18px}
+  .eng-card{position:relative;background:var(--surface);border-radius:22px;padding:16px 16px 14px;box-shadow:var(--shadow);border:1px solid rgba(38,50,45,.04);overflow:hidden}
+  .eng-card + .eng-card{margin-top:12px}
+  .eng-card::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(234,242,236,.92),rgba(251,242,228,.5) 62%,rgba(255,255,255,0));pointer-events:none}
+  .eng-card > *{position:relative}
+  .eng-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .eng-kind{font-size:11.5px;font-weight:800;color:var(--accent);letter-spacing:.02em}
+  .eng-kind.art{color:var(--amber)}
+  .eng-when{font-size:11px;color:var(--ink-3);font-weight:700;display:flex;align-items:center;gap:6px}
+  .eng-title{display:block;margin-top:9px;font-size:15.5px;font-weight:800;line-height:1.42;letter-spacing:-.01em;color:var(--ink);word-break:keep-all;text-decoration:none}
+  .eng-title:active{opacity:.7}
+  .eng-sub{margin-top:5px;font-size:12.5px;color:var(--ink-2);line-height:1.5;word-break:keep-all}
+  .eng-meta{margin-top:7px;font-size:11.5px;color:var(--ink-3);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .eng-exps{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .eng-exps li{background:rgba(255,255,255,.8);border:1px solid rgba(47,107,87,.07);border-radius:13px;padding:9px 11px}
+  .eng-exps .en{display:block;font-size:13.5px;font-weight:800;color:var(--accent);letter-spacing:-.01em;word-break:break-word}
+  .eng-exps .ko{display:block;font-size:12.5px;color:var(--ink-2);margin-top:3px}
+  .eng-exps .ex{display:block;font-size:11.5px;color:var(--ink-3);margin-top:4px;line-height:1.45}
+  .eng-body{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+  .eng-p{margin:0 0 12px;font-size:13.5px;line-height:1.75;color:var(--ink);letter-spacing:.002em}
+  .eng-p:last-child{margin-bottom:0}
+  .eng-p .ko{display:none;margin-top:7px;padding:8px 10px;border-radius:10px;background:var(--surface-2);font-size:12.5px;line-height:1.62;color:var(--ink-2)}
+  .eng-card.ko-on .eng-p .ko{display:block}
+  .eng-card.art .eng-body .eng-p:nth-child(n+3){display:none}
+  .eng-card.art.open .eng-body .eng-p:nth-child(n+3){display:block}
+  .eng-vocab{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .eng-word{font-size:12px;background:#fff;border:1px solid rgba(47,107,87,.10);border-radius:999px;padding:5px 10px;color:var(--ink-2)}
+  .eng-word b{color:var(--accent);font-weight:800;margin-right:3px}
+  .eng-actions{display:flex;gap:8px;margin-top:13px}
+  .eng-go{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:42px;border-radius:13px;background:var(--accent);color:#fff;font-size:13.5px;font-weight:800;text-decoration:none;box-shadow:0 6px 16px rgba(47,107,87,.18)}
+  .eng-btn{height:42px;padding:0 14px;border-radius:13px;background:#fff;border:1px solid var(--line);font-size:13px;font-weight:800;color:var(--ink-2);transition:all .15s ease}
+  .eng-btn.on{background:var(--accent-soft);border-color:rgba(47,107,87,.24);color:var(--accent)}
+  .eng-btn.ghost{background:rgba(255,255,255,.7)}
+  .eng-more{display:block;width:100%;margin-top:2px;padding:9px 0;color:var(--accent-2);font-size:12.5px;font-weight:800}
+  .eng-card.done{border-color:rgba(47,107,87,.18);background:linear-gradient(180deg,#fff,#f6faf7)}
+  .eng-card.done .eng-title{color:var(--ink-3)}
+  .eng-badge-done{display:none;font-size:10.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:3px 7px;border-radius:999px}
+  .eng-card.done .eng-badge-done{display:inline-block}
+  .eng-label{font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:.02em;margin:14px 0 0}
 
   /* tabbar */
   .tabbar{
@@ -320,6 +364,8 @@
   <main>
     <section class="view active" id="view-today">
       <div class="hero" id="hero"></div>
+      <div class="sec" id="engSec"><h2>🇬🇧 오늘의 영어</h2><span class="aside" id="engAside"></span></div>
+      <div class="eng-sec" id="engWrap"></div>
       <div class="sec"><h2>오늘 일정</h2><span class="aside" id="todayCount"></span></div>
       <div class="list" id="todayList"></div>
       <div class="sec"><h2>다가오는 주요 기한</h2><span class="aside">D-day</span></div>
@@ -402,7 +448,7 @@
 (function(){
   "use strict";
   var ITER = 250000;
-  var LS_DONE = "hoya.done.v2", LS_CUSTOM = "hoya.custom.v2", LS_CONTACTS = "hoya.contacts.v2";
+  var LS_DONE = "hoya.done.v2", LS_CUSTOM = "hoya.custom.v2", LS_CONTACTS = "hoya.contacts.v2", LS_EN = "hoya.english.v1";
   var D = null;            // decrypted payload
   var encCache = null;     // encrypted bundle
   var buf = "";
@@ -419,6 +465,7 @@
   var doneMap = lsGet(LS_DONE, {});
   var customTasks = lsGet(LS_CUSTOM, []);
   var contacts = lsGet(LS_CONTACTS, []);
+  var engDone = lsGet(LS_EN, {});
 
   /* ---------- crypto ---------- */
   function b64ToBuf(b64){
@@ -556,6 +603,7 @@
     var today = todayStr();
     $("#todayLabel").textContent = mdw(today) + " · " + (D.meta && D.meta.generated_label ? D.meta.generated_label : "");
     renderToday(today, now);
+    renderEnglish();
     renderTasks();
     renderContacts();
     renderOffice();
@@ -654,6 +702,100 @@
               (e.location ? '<div class="lo">' + esc(e.location) + "</div>" : "") + "</div></div>";
           }).join("") + "</div></div>";
       }).join("");
+    }
+  }
+
+  /* today english */
+  function enState(){ return engDone[todayStr()] || {}; }
+  function toggleEn(kind){
+    var t = todayStr(), d = engDone[t] || {};
+    d[kind] = !d[kind];
+    engDone[t] = d;
+    lsSet(LS_EN, engDone);
+    renderEnglish();
+  }
+  function renderEnglish(){
+    var wrap = $("#engWrap"), aside = $("#engAside");
+    if (!wrap) return;
+    var te = (D && D.today_english) ? D.today_english : null;
+    var today = todayStr();
+    if (!te || te.date !== today){
+      aside.textContent = "";
+      wrap.innerHTML = '<div class="empty"><b>오늘의 영어를 준비 중이에요</b>강의와 기사는 매일 아침 새로 채워집니다.</div>';
+      return;
+    }
+    var st = enState(), html = "";
+    var lesson = te.lesson, art = te.article;
+
+    if (lesson){
+      var exps = (lesson.expressions || []).map(function(x){
+        return '<li><span class="en">' + esc(x.en) + '</span><span class="ko">' + esc(x.ko) + "</span>" +
+          (x.ex ? '<span class="ex">' + esc(x.ex) + "</span>" : "") + "</li>";
+      }).join("");
+      html += '<div class="eng-card' + (st.lesson ? " done" : "") + '" id="engLesson">' +
+        '<div class="eng-top"><span class="eng-kind">① 오늘의 빨모쌤 강의</span><span class="eng-when"><span class="eng-badge-done">완료</span>' +
+        (lesson.duration ? esc(lesson.duration) : "") + "</span></div>" +
+        '<a class="eng-title" href="' + esc(lesson.url) + '" target="_blank" rel="noopener">' + esc(lesson.title) + "</a>" +
+        '<div class="eng-meta"><span>' + esc(lesson.channel || "라이브 아카데미") + " · " + esc(lesson.speaker || "빨모쌤") + "</span>" +
+        (lesson.no ? '<span class="dotsep"></span><span>' + lesson.no + "번째 강의</span>" : "") + "</div>" +
+        '<ul class="eng-exps">' + exps + "</ul>" +
+        '<div class="eng-actions">' +
+        '<a class="eng-go" href="' + esc(lesson.url) + '" target="_blank" rel="noopener">▶ 영상 보러가기</a>' +
+        '<button class="eng-btn' + (st.lesson ? " on" : "") + '" data-endone="lesson">' + (st.lesson ? "✓ 완료" : "오늘 완료") + "</button>" +
+        "</div></div>";
+    }
+
+    if (art){
+      var paras = (art.paragraphs || []).map(function(p){
+        return '<p class="eng-p">' + esc(p.en) + (p.ko ? '<span class="ko">' + esc(p.ko) + "</span>" : "") + "</p>";
+      }).join("");
+      var words = (art.vocab || []).map(function(v){
+        return '<span class="eng-word"><b>' + esc(v.word) + "</b>" + esc(v.ko) + "</span>";
+      }).join("");
+      var exs = (art.expressions || []).map(function(x){
+        return '<li><span class="en">' + esc(x.en) + '</span><span class="ko">' + esc(x.ko) + "</span>" +
+          (x.ex ? '<span class="ex">' + esc(x.ex) + "</span>" : "") + "</li>";
+      }).join("");
+      html += '<div class="eng-card art' + (st.article ? " done" : "") + '" id="engArticle">' +
+        '<div class="eng-top"><span class="eng-kind art">② 오늘의 영어 기사</span><span class="eng-when"><span class="eng-badge-done">완료</span>약 ' + (art.reading_min || 10) + "분</span></div>" +
+        '<a class="eng-title" href="' + esc(art.url) + '" target="_blank" rel="noopener">' + esc(art.title_en) + "</a>" +
+        (art.title_ko ? '<div class="eng-sub">' + esc(art.title_ko) + "</div>" : "") +
+        '<div class="eng-meta"><span>' + esc(art.source) + (art.section ? " · " + esc(art.section) : "") + "</span>" +
+        (art.published ? '<span class="dotsep"></span><span>' + esc(art.published) + "</span>" : "") +
+        (art.words ? '<span class="dotsep"></span><span>' + art.words + " words</span>" : "") + "</div>" +
+        '<div class="eng-label">본문 <span style="color:var(--ink-3);font-weight:600">· 한글은 자동 번역</span></div>' +
+        '<div class="eng-body">' + paras + "</div>" +
+        '<button class="eng-more" data-more="1">본문 모두 보기 ▾</button>' +
+        (words ? '<div class="eng-label">중요 단어 &amp; 숙어</div><div class="eng-vocab">' + words + "</div>" : "") +
+        (exs ? '<div class="eng-label">유용한 표현</div><ul class="eng-exps">' + exs + "</ul>" : "") +
+        '<div class="eng-actions">' +
+        '<a class="eng-go" href="' + esc(art.url) + '" target="_blank" rel="noopener">원문 보러가기</a>' +
+        '<button class="eng-btn ghost" data-ko="1">해석</button>' +
+        '<button class="eng-btn' + (st.article ? " on" : "") + '" data-endone="article">' + (st.article ? "✓" : "완료") + "</button>" +
+        "</div></div>";
+    }
+
+    wrap.innerHTML = html;
+    aside.textContent = (lesson && art) ? "강의 + 기사" : (lesson ? "강의" : (art ? "기사" : ""));
+
+    wrap.querySelectorAll("[data-endone]").forEach(function(b){
+      b.addEventListener("click", function(){ toggleEn(b.getAttribute("data-endone")); });
+    });
+    var more = wrap.querySelector("[data-more]");
+    if (more){
+      more.addEventListener("click", function(){
+        var card = $("#engArticle");
+        var open = card.classList.toggle("open");
+        more.textContent = open ? "본문 접기 ▴" : "본문 모두 보기 ▾";
+      });
+    }
+    var ko = wrap.querySelector("[data-ko]");
+    if (ko){
+      ko.addEventListener("click", function(){
+        var card = $("#engArticle");
+        var on = card.classList.toggle("ko-on");
+        ko.classList.toggle("on", on);
+      });
     }
   }
 
@@ -794,23 +936,31 @@
     var open = openTaskCount();
     var total = allTasks().length;
     var mail = (D.mail||[]);
+    var te = (D.today_english && D.today_english.date === today) ? D.today_english : null;
+    var enSt = enState();
+    var enText = te ? ("오늘의 영어 <b>" + (te.lesson && te.article ? "강의+기사" : (te.lesson ? "강의" : "기사")) + "</b>" +
+      ((enSt.lesson && enSt.article) ? " · 완료" : " · 남아 있음")) : "오늘의 영어를 준비 중";
     $("#officeSub").textContent = "3층에서 오늘을 준비합니다";
     var cards = [
       { cls:"f3", tag:"3F", nm:"일정·기획실", href:"today",
         me:"오늘 일정 <b>" + evs.length + "건</b>" + (next ? " · 다음 " + mdw(next.date) + " " + esc(next.title).slice(0,18) : " · 예정된 일정 없음") },
       { cls:"f2", tag:"2F", nm:"메일·할 일 데스크", href:"tasks",
         me:"남은 할 일 <b>" + open + "건</b> / 전체 " + total + "건 · 알림 메일 " + mail.length + "건" },
+      { cls:"fe", tag:"2F", nm:"🇬🇧 영어 학습실", href:"today", anchor:"#engSec",
+        me:enText },
+      { cls:"fc", tag:"1F", nm:"📞 연락처 데스크", href:"contacts",
+        me:"연락처 <b>" + ((D.contacts||[]).length + contacts.length) + "명</b> · 바로 전화" },
       { cls:"f1", tag:"1F", nm:"브리핑 라운지", href:"today",
         me:"마지막 갱신 <b>" + esc((D.meta && D.meta.generated_kst) || "-") + "</b>" }
     ];
     $("#floorCards").innerHTML = cards.map(function(c){
-      return '<button class="floor ' + c.cls + '" data-go="' + c.href + '">' +
+      return '<button class="floor ' + c.cls + '" data-go="' + c.href + '"' + (c.anchor ? ' data-anchor="' + c.anchor + '"' : "") + ">" +
         '<div class="tag">' + c.tag + "</div>" +
         '<div style="min-width:0"><div class="nm">' + c.nm + '</div><div class="me">' + c.me + "</div></div>" +
         '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>';
     }).join("");
     $("#floorCards").querySelectorAll(".floor").forEach(function(b){
-      b.addEventListener("click", function(){ switchTab(b.getAttribute("data-go")); });
+      b.addEventListener("click", function(){ goTo(b.getAttribute("data-go"), b.getAttribute("data-anchor")); });
     });
 
     var mails = (D.mail || []);
@@ -827,6 +977,14 @@
     $$(".tab").forEach(function(t){ t.classList.toggle("active", t.getAttribute("data-tab") === id); });
     $$(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-" + id); });
     window.scrollTo({ top:0, behavior:"smooth" });
+  }
+  function goTo(id, anchor){
+    switchTab(id);
+    if (!anchor) return;
+    setTimeout(function(){
+      var el = document.querySelector(anchor);
+      if (el) el.scrollIntoView({ behavior:"smooth", block:"start" });
+    }, 120);
   }
   $$(".tab").forEach(function(t){ t.addEventListener("click", function(){ switchTab(t.getAttribute("data-tab")); }); });
 
