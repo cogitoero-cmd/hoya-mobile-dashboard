@@ -713,6 +713,7 @@
     engDone[t] = d;
     lsSet(LS_EN, engDone);
     renderEnglish();
+    renderOffice();
   }
   function renderEnglish(){
     var wrap = $("#engWrap"), aside = $("#engAside");
@@ -763,7 +764,7 @@
         '<div class="eng-meta"><span>' + esc(art.source) + (art.section ? " · " + esc(art.section) : "") + "</span>" +
         (art.published ? '<span class="dotsep"></span><span>' + esc(art.published) + "</span>" : "") +
         (art.words ? '<span class="dotsep"></span><span>' + art.words + " words</span>" : "") + "</div>" +
-        '<div class="eng-label">본문 <span style="color:var(--ink-3);font-weight:600">· 한글은 자동 번역</span></div>' +
+        '<div class="eng-label">본문 <span style="color:var(--ink-3);font-weight:600">· 한글은 자동 번역(참고용)</span></div>' +
         '<div class="eng-body">' + paras + "</div>" +
         '<button class="eng-more" data-more="1">본문 모두 보기 ▾</button>' +
         (words ? '<div class="eng-label">중요 단어 &amp; 숙어</div><div class="eng-vocab">' + words + "</div>" : "") +
@@ -949,7 +950,7 @@
       { cls:"fe", tag:"2F", nm:"🇬🇧 영어 학습실", href:"today", anchor:"#engSec",
         me:enText },
       { cls:"fc", tag:"1F", nm:"📞 연락처 데스크", href:"contacts",
-        me:"연락처 <b>" + ((D.contacts||[]).length + contacts.length) + "명</b> · 바로 전화" },
+        me:((D.contacts||[]).length + contacts.length) ? ("연락처 <b>" + ((D.contacts||[]).length + contacts.length) + "명</b> · 바로 전화") : "연락처 탭으로 바로 이동" },
       { cls:"f1", tag:"1F", nm:"브리핑 라운지", href:"today",
         me:"마지막 갱신 <b>" + esc((D.meta && D.meta.generated_kst) || "-") + "</b>" }
     ];
