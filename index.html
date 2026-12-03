@@ -722,7 +722,7 @@
     var today = todayStr();
     if (!te || te.date !== today){
       aside.textContent = "";
-      wrap.innerHTML = '<div class="empty"><b>오늘의 영어를 준비 중이에요</b>강의와 기사는 매일 아침 새로 채워집니다.</div>';
+      wrap.innerHTML = '<div class="empty"><b>오늘의 영어를 준비 중이에요</b>강의와 TED 강연은 매일 아침 새로 채워집니다.</div>';
       return;
     }
     var st = enState(), html = "";
@@ -758,26 +758,26 @@
           (x.ex ? '<span class="ex">' + esc(x.ex) + "</span>" : "") + "</li>";
       }).join("");
       html += '<div class="eng-card art' + (st.article ? " done" : "") + '" id="engArticle">' +
-        '<div class="eng-top"><span class="eng-kind art">② 오늘의 영어 기사</span><span class="eng-when"><span class="eng-badge-done">완료</span>약 ' + (art.reading_min || 10) + "분</span></div>" +
+        '<div class="eng-top"><span class="eng-kind art">② 오늘의 TED 강연</span><span class="eng-when"><span class="eng-badge-done">완료</span>약 ' + (art.reading_min || 10) + "분</span></div>" +
         '<a class="eng-title" href="' + esc(art.url) + '" target="_blank" rel="noopener">' + esc(art.title_en) + "</a>" +
         (art.title_ko ? '<div class="eng-sub">' + esc(art.title_ko) + "</div>" : "") +
         '<div class="eng-meta"><span>' + esc(art.source) + (art.section ? " · " + esc(art.section) : "") + "</span>" +
         (art.published ? '<span class="dotsep"></span><span>' + esc(art.published) + "</span>" : "") +
         (art.words ? '<span class="dotsep"></span><span>' + art.words + " words</span>" : "") + "</div>" +
-        '<div class="eng-label">본문 <span style="color:var(--ink-3);font-weight:600">· 한글은 자동 번역(참고용)</span></div>' +
+        '<div class="eng-label">강연 스크립트 <span style="color:var(--ink-3);font-weight:600">· 한글은 자동 번역(참고용)</span></div>' +
         '<div class="eng-body">' + paras + "</div>" +
-        '<button class="eng-more" data-more="1">본문 모두 보기 ▾</button>' +
+        '<button class="eng-more" data-more="1">스크립트 모두 보기 ▾</button>' +
         (words ? '<div class="eng-label">중요 단어 &amp; 숙어</div><div class="eng-vocab">' + words + "</div>" : "") +
         (exs ? '<div class="eng-label">유용한 표현</div><ul class="eng-exps">' + exs + "</ul>" : "") +
         '<div class="eng-actions">' +
-        '<a class="eng-go" href="' + esc(art.url) + '" target="_blank" rel="noopener">원문 보러가기</a>' +
+        '<a class="eng-go" href="' + esc(art.url) + '" target="_blank" rel="noopener">🎬 TED 영상으로 듣기</a>' +
         '<button class="eng-btn ghost" data-ko="1">해석</button>' +
         '<button class="eng-btn' + (st.article ? " on" : "") + '" data-endone="article">' + (st.article ? "✓" : "완료") + "</button>" +
         "</div></div>";
     }
 
     wrap.innerHTML = html;
-    aside.textContent = (lesson && art) ? "강의 + 기사" : (lesson ? "강의" : (art ? "기사" : ""));
+    aside.textContent = (lesson && art) ? "강의 + TED" : (lesson ? "강의" : (art ? "TED 강연" : ""));
 
     wrap.querySelectorAll("[data-endone]").forEach(function(b){
       b.addEventListener("click", function(){ toggleEn(b.getAttribute("data-endone")); });
@@ -787,7 +787,7 @@
       more.addEventListener("click", function(){
         var card = $("#engArticle");
         var open = card.classList.toggle("open");
-        more.textContent = open ? "본문 접기 ▴" : "본문 모두 보기 ▾";
+        more.textContent = open ? "스크립트 접기 ▴" : "스크립트 모두 보기 ▾";
       });
     }
     var ko = wrap.querySelector("[data-ko]");
@@ -939,7 +939,7 @@
     var mail = (D.mail||[]);
     var te = (D.today_english && D.today_english.date === today) ? D.today_english : null;
     var enSt = enState();
-    var enText = te ? ("오늘의 영어 <b>" + (te.lesson && te.article ? "강의+기사" : (te.lesson ? "강의" : "기사")) + "</b>" +
+    var enText = te ? ("오늘의 영어 <b>" + (te.lesson && te.article ? "강의+TED" : (te.lesson ? "강의" : "TED 강연")) + "</b>" +
       ((enSt.lesson && enSt.article) ? " · 완료" : " · 남아 있음")) : "오늘의 영어를 준비 중";
     $("#officeSub").textContent = "3층에서 오늘을 준비합니다";
     var cards = [
