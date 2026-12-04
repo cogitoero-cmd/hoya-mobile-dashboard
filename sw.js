@@ -1,5 +1,5 @@
 /* 호야 데스크 service worker — 데이터는 항상 네트워크 우선 */
-const CACHE = "hoya-desk-v9";
+const CACHE = "hoya-desk-v10";
 const SHELL = [
   "./",
   "index.html",

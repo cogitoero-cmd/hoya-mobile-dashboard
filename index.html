@@ -1444,7 +1444,7 @@
             var id = r.id + "-" + (i + 1);
             return '<div class="exitem' + (exOn(id) ? " done" : "") + '" data-x="' + id + '">' +
               '<button class="exchk" aria-label="완료 체크"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button>' +
-              '<div style="min-width:0;flex:1"><div class="exnmrow"><span class="exic">' + esc(exIc(r.id, i, it)) + '</span><span class="nm">' + esc(it.n.replace(/^\d+\.\s*/, "")) + "</span>" +
+              '<div style="min-width:0;flex:1"><div class="exnmrow"><span class="exic">' + esc(exIc(r.id, i, it)) + '</span><span class="nm">' + esc(it.n.replace(/^\d+\.\s*/, "").replace(/^[①②③④⑤⑥⑦⑧⑨⑩]\s*/, "")) + "</span>" +
               (it.dose ? '<span class="dose">' + esc(it.dose) + "</span>" : "") + "</div>" +
               exImg(r.id, i, it) +
               (it.how ? '<div class="how">' + esc(it.how) + "</div>" : "") +
