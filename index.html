@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>호야 데스크</title>
 <meta name="description" content="나만의 비공개 모바일 데스크">
 <meta name="theme-color" content="#eaf2ec">
@@ -324,7 +324,7 @@
     padding:10px 0 6px;margin:0 -2px;
     background:linear-gradient(to bottom, var(--bg) 74%, rgba(250,248,243,.55));
   }
-  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface-2);padding:4px;border-radius:14px}
+  .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--surface-2);padding:4px;border-radius:14px}
   .seg button{height:36px;border-radius:11px;font-size:12.5px;font-weight:800;color:var(--ink-2);letter-spacing:.01em}
   .seg button.on{background:var(--surface);color:var(--accent);box-shadow:0 2px 8px rgba(38,50,45,.09)}
 
@@ -385,6 +385,43 @@
   .banbox ul{margin:0;padding-left:16px}
   .banbox li{font-size:12.5px;line-height:1.6;color:#6a4238;margin:3px 0;word-break:keep-all}
   .banbox li b{color:var(--rose);font-weight:800}
+
+  /* ---------- 그림표 · 영상 링크 ---------- */
+  .exic{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--surface-2);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--ink-2);line-height:1}
+  .exlinks{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .exlinks a,.exlinks button{
+    display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:700;
+    padding:6px 10px;border-radius:999px;text-decoration:none;white-space:nowrap;
+  }
+  .exv{background:#fff;border:1px solid rgba(180,85,63,.28);color:var(--rose)}
+  .exsh{background:var(--accent-soft);border:1px solid rgba(47,107,87,.18);color:var(--accent)}
+  .rxv{margin-top:10px;padding-top:9px;border-top:1px dashed var(--line);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .rxv .lb{font-size:11px;font-weight:800;color:var(--ink-3);margin-right:2px}
+
+  .sheets{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+  .sheet{
+    background:var(--surface);border-radius:16px;box-shadow:var(--shadow);
+    border:1px solid rgba(38,50,45,.04);overflow:hidden;text-align:left;padding:0;
+  }
+  .sheet:active{transform:scale(.99)}
+  .sheet img{display:block;width:100%;height:auto;background:var(--surface-2)}
+  .sheet .cap{padding:9px 10px 11px}
+  .sheet .t{font-size:12.5px;font-weight:800;line-height:1.3;letter-spacing:-.01em;word-break:keep-all}
+  .sheet .s{font-size:10.5px;color:var(--ink-3);margin-top:3px;line-height:1.35;word-break:keep-all}
+
+  .lightbox{
+    position:fixed;inset:0;z-index:80;background:rgba(16,20,18,.96);
+    display:block;overflow:auto;-webkit-overflow-scrolling:touch;
+  }
+  .lightbox.hidden{display:none}
+  .lightbox .lbclose{
+    position:fixed;top:calc(env(safe-area-inset-top) + 12px);right:14px;z-index:2;
+    width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.94);color:#1f2523;
+    font-size:17px;font-weight:800;display:grid;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.35);
+  }
+  .lightbox .lbtitle{color:#fff;font-size:13px;font-weight:700;text-align:center;padding:16px 60px 10px}
+  .lightbox img{display:block;width:100%;height:auto}
+  .lightbox .lbhint{color:rgba(255,255,255,.6);font-size:11px;text-align:center;padding:10px 24px calc(24px + env(safe-area-inset-bottom))}
 
   /* tabbar */
   .tabbar{
@@ -501,11 +538,13 @@
         <div class="seg" id="exSeg">
           <button class="on" data-ex="situ">상황별</button>
           <button data-ex="part">부위별</button>
+          <button data-ex="sheets">그림표</button>
           <button data-ex="rule">원칙·금지</button>
         </div>
       </div>
       <div class="expane" id="exPane-situ"></div>
       <div class="expane hidden" id="exPane-part"></div>
+      <div class="expane hidden" id="exPane-sheets"></div>
       <div class="expane hidden" id="exPane-rule"></div>
       <div class="note">항목을 눌러 완료를 체크하면 오늘 진행률이 올라갑니다. 체크는 이 기기에 날짜별로 저장되고, 날짜가 바뀌면 새로 시작합니다. 통증이 생기면 바로 멈추세요.</div>
     </section>
@@ -547,6 +586,13 @@
       <span>우리 사무실</span>
     </button>
   </nav>
+</div>
+
+<div class="lightbox hidden" id="exLight">
+  <button class="lbclose" id="exLightClose" aria-label="닫기">✕</button>
+  <div class="lbtitle" id="exLightTitle"></div>
+  <img id="exLightImg" alt="">
+  <div class="lbhint">두 손가락으로 늘려 크게 볼 수 있어요 · 바깥을 누르면 닫힙니다</div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1173,6 +1219,78 @@
       ]}
   ];
 
+
+  /* ---------- 그림표 · 참고 영상 데이터 ---------- */
+  var EX_SHEETS = [
+    { id:"daily", thumb:"assets/poster-daily-routine-thumb.webp", full:"assets/poster-daily-routine.webp",
+      title:"하루 건강 루틴 계획표", sub:"아침 코어 · 유산소 · 저녁 순서 한 장" },
+    { id:"back", thumb:"assets/poster-back-knee-thumb.webp", full:"assets/poster-back-knee.webp",
+      title:"허리·무릎 안전 운동", sub:"코어·중둔근·허벅지 9동작 + 피할 동작" },
+    { id:"warm", thumb:"assets/poster-warmup-thumb.webp", full:"assets/poster-warmup.webp",
+      title:"러닝 전 5분 준비운동", sub:"달리기 전 4단계 몸풀기" },
+    { id:"foam", thumb:"assets/poster-foam-roller-thumb.webp", full:"assets/poster-foam-roller.webp",
+      title:"폼롤러 안전 가이드", sub:"굴려도 되는 곳 / 피할 곳 4동작" }
+  ];
+  var EX_SHEET_OF = {
+    morning:["daily"], core:["daily","back"], warmup:["warm"],
+    aerobic:["back"], evening:["daily"], gap:["back"], foam:["foam"]
+  };
+  var NVR = "https://m.naver.com/shorts/?seedMediaId=";
+  var EX_ICON = {
+    "morning-1":"🛌","morning-2":"🦶","morning-3":"🔁",
+    "warmup-1":"🦵","warmup-2":"👟","warmup-3":"🚶","warmup-4":"🪑",
+    "aerobic-1":"🏃","aerobic-2":"🚴","aerobic-3":"🪜","aerobic-4":"🚶",
+    "gap-1":"🪑","gap-2":"🦵","gap-3":"💺","gap-4":"🧱","gap-5":"🧍","gap-6":"🦵",
+    "foam-1":"🧻","foam-2":"🧻","foam-3":"🧻","foam-4":"🧻"
+  };
+  var EX_VIDEO = {
+    "morning-1":[["침대 모닝 3종", NVR+"714053955A70234A55D1F3A29E4C2AB4F604&serviceType=CLIP"]],
+    "morning-2":[["침대 모닝 3종", NVR+"714053955A70234A55D1F3A29E4C2AB4F604&serviceType=CLIP"]],
+    "morning-3":[["침대 모닝 3종", NVR+"714053955A70234A55D1F3A29E4C2AB4F604&serviceType=CLIP"]],
+    "core-1":[["묘니쌤 폼롤러", "https://www.youtube.com/@myo_nny"]],
+    "core-3":[["김병곤 박사", "https://www.youtube.com/watch?v=yWhp-x0zF-A"]],
+    "core-4":[["데드버그 변형", NVR+"E538C799CFB84A18B06709A50CB4C302D8F9&serviceType=CLIP"]],
+    "core-5":[["맥길 빅3·브릿지", "https://www.youtube.com/watch?v=Yb8iW5j6PCg"],
+              ["이자훈 전문의", "https://www.youtube.com/watch?v=UQit45ydIEY"],
+              ["브릿지 워킹", NVR+"E538C799CFB84A18B06709A50CB4C302D8F9&serviceType=CLIP"]],
+    "core-6":[["맥길 빅3", "https://www.youtube.com/watch?v=Yb8iW5j6PCg"]],
+    "core-7":[["Mr.Physio 중둔근", "https://www.youtube.com/watch?v=Q20dzIA-V6k"]],
+    "core-8":[["짐볼 벽스쿼트 릴스", "https://www.instagram.com/reel/DgJ5YObSTxF/"],
+              ["이자훈 전문의", "https://www.youtube.com/watch?v=UQit45ydIEY"]],
+    "warmup-1":[["원레그 레이즈", NVR+"E538C799CFB84A18B06709A50CB4C302D8F9&serviceType=CLIP"]],
+    "warmup-2":[["식후 제자리 스텝", NVR+"8C807C13368FA278C5EADA0B300A64198F86&serviceType=CLIP"]],
+    "aerobic-3":[["힙으뜸 40초", "https://www.youtube.com/watch?v=OCQH4nrFLWI"],
+                 ["30분 루틴", "https://www.youtube.com/watch?v=lMIGlfxiMos"],
+                 ["홍정기 교수", "https://www.youtube.com/watch?v=27zSEATjckA"]],
+    "aerobic-4":[["묘니쌤 바르게 걷기", "https://www.youtube.com/@myo_nny"]],
+    "evening-2":[["심재앙 교수 등척성 코어", "https://www.youtube.com/watch?v=w7bcDGVMOUM"]],
+    "gap-1":[["이자훈 전문의", "https://www.youtube.com/watch?v=UQit45ydIEY"]],
+    "gap-3":[["묘니쌤 책상 힙운동", "https://www.youtube.com/@myo_nny"]],
+    "gap-4":[["어썸블리스 벽 밀기", "https://www.youtube.com/watch?v=fgrkLqRGVnQ"]],
+    "gap-5":[["정우주 옆다리·옆걸음", "https://www.youtube.com/watch?v=Ja9BcY_JrsY"]],
+    "gap-6":[["킥백 앤 로우", NVR+"AC546149217E92AD2A9E5CA56B7FA74F2CE8&serviceType=CLIP"]],
+    "foam-1":[["묘니쌤 폼롤러", "https://www.youtube.com/@myo_nny"]],
+    "foam-2":[["묘니쌤 4자 중둔근", "https://www.youtube.com/@myo_nny"]],
+    "foam-3":[["묘니쌤 하체 붓기 4면", "https://www.youtube.com/@myo_nny"]],
+    "foam-4":[["묘니쌤 하체 붓기 4면", "https://www.youtube.com/@myo_nny"]]
+  };
+  function exIc(rid, i, it){ return it.ic || EX_ICON[rid + "-" + (i + 1)] || String(i + 1); }
+  function exLinks(rid, i, it){
+    var id = rid + "-" + (i + 1), out = "";
+    (EX_VIDEO[id] || []).forEach(function(v){
+      out += '<a class="exv" href="' + esc(v[1]) + '" target="_blank" rel="noopener">▶ ' + esc(v[0]) + "</a>";
+    });
+    return out ? '<div class="exlinks">' + out + "</div>" : "";
+  }
+  function exSheetLinks(rid){
+    var ids = EX_SHEET_OF[rid] || [];
+    if (!ids.length) return "";
+    return '<div class="rxv"><span class="lb">그림으로 보기</span>' + ids.map(function(sid){
+      var s = null; EX_SHEETS.forEach(function(x){ if (x.id === sid) s = x; });
+      return s ? '<button class="exsh" data-sheet="' + s.id + '">🖼 ' + esc(s.title) + "</button>" : "";
+    }).join("") + "</div>";
+  }
+
   var EX_PART = [
     { id:"p-waist", em:"🧘", nm:"허리 · 코어", sub:"전방전위증 · 척추 안정화",
       note:"허리를 뒤로 젖히는 신전 운동은 금지입니다. 중립 고정 코어만.",
@@ -1284,14 +1402,16 @@
           '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>' +
         "</button>" +
         '<div class="exbody">' + (r.intro ? '<div class="exintro">' + esc(r.intro) + "</div>" : "") +
+          exSheetLinks(r.id) +
           r.items.map(function(it, i){
             var id = r.id + "-" + (i + 1);
             return '<div class="exitem' + (exOn(id) ? " done" : "") + '" data-x="' + id + '">' +
               '<button class="exchk" aria-label="완료 체크"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button>' +
-              '<div style="min-width:0;flex:1"><div class="exnmrow"><span class="nm">' + esc(it.n) + "</span>" +
+              '<div style="min-width:0;flex:1"><div class="exnmrow"><span class="exic">' + esc(exIc(r.id, i, it)) + '</span><span class="nm">' + esc(it.n) + "</span>" +
               (it.dose ? '<span class="dose">' + esc(it.dose) + "</span>" : "") + "</div>" +
               (it.how ? '<div class="how">' + esc(it.how) + "</div>" : "") +
               (it.tip ? '<div class="tip' + (it.warn ? " warn" : "") + '">' + esc(it.tip) + "</div>" : "") +
+              exLinks(r.id, i, it) +
               "</div></div>";
           }).join("") +
         "</div></div>";
@@ -1324,9 +1444,45 @@
     h += '<div class="note" style="margin-top:12px">2026-12-04 정리한 맞춤 가이드 기준입니다. 통증이 생기면 즉시 멈추고 정형외과·물리치료 선생님과 상담하세요.</div>';
     return h;
   }
+
+  function exSheetsHTML(){
+    return '<div class="note" style="margin:12px 4px 0">그림을 누르면 크게 볼 수 있어요. 운동 전에 한 번 훑어보면 자세가 잡힙니다.</div>' +
+      '<div class="sheets">' + EX_SHEETS.map(function(s){
+        return '<button class="sheet" data-sheet="' + s.id + '">' +
+          '<img src="' + esc(s.thumb) + '" alt="' + esc(s.title) + '" loading="lazy">' +
+          '<div class="cap"><div class="t">' + esc(s.title) + '</div><div class="s">' + esc(s.sub) + "</div></div></button>";
+      }).join("") + "</div>";
+  }
+  function openSheet(id){
+    var s = null; EX_SHEETS.forEach(function(x){ if (x.id === id) s = x; });
+    if (!s) return;
+    $("#exLightTitle").textContent = s.title;
+    $("#exLightImg").src = s.full;
+    $("#exLight").classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    $("#exLight").scrollTop = 0;
+  }
+  function closeSheet(){
+    $("#exLight").classList.add("hidden");
+    document.body.style.overflow = "";
+    $("#exLightImg").removeAttribute("src");
+  }
+  $("#exLightClose").addEventListener("click", closeSheet);
+  $("#exLight").addEventListener("click", function(ev){
+    if (ev.target.closest("img")) return;
+    closeSheet();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !$("#exLight").classList.contains("hidden")) closeSheet();
+  });
+  document.addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-sheet]");
+    if (!b) return;
+    openSheet(b.getAttribute("data-sheet"));
+  });
   function paintExSeg(){
     $$("#exSeg button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-ex") === exMode); });
-    ["situ", "part", "rule"].forEach(function(k){
+    ["situ", "part", "sheets", "rule"].forEach(function(k){
       var el = $("#exPane-" + k);
       if (el) el.classList.toggle("hidden", k !== exMode);
     });
@@ -1336,6 +1492,7 @@
     renderExProg();
     $("#exPane-situ").innerHTML = exSituHTML();
     $("#exPane-part").innerHTML = exPartHTML();
+    $("#exPane-sheets").innerHTML = exSheetsHTML();
     $("#exPane-rule").innerHTML = exRuleHTML();
     paintExSeg();
   }
