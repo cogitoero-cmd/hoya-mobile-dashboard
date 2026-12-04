@@ -253,6 +253,7 @@
   .floor.fc .tag{background:var(--rose-soft);color:var(--rose)}
   .floor .nm{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
   .floor .me{font-size:12px;color:var(--ink-3);margin-top:3px;line-height:1.4}
+  .floor.fb .tag{background:#eef0f7;color:#5a6a9a}
   .floor .me b{color:var(--ink-2);font-weight:700}
   .floor .chev{margin-left:auto;color:#c9c3b5}
 
@@ -298,11 +299,98 @@
   .eng-card.done .eng-badge-done{display:inline-block}
   .eng-label{font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:.02em;margin:14px 0 0}
 
+  /* ---------- exercise ---------- */
+  .exprog{
+    background:linear-gradient(150deg,#e7f0e9 0%, #f2f4e9 52%, #f8f1e3 100%);
+    border:1px solid rgba(47,107,87,.08);border-radius:22px;padding:17px 18px 15px;
+    box-shadow:0 10px 26px rgba(47,107,87,.07);
+  }
+  .exlab{font-size:11.5px;font-weight:800;color:var(--accent);letter-spacing:.03em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .exrow{display:flex;align-items:center;gap:14px;margin-top:8px}
+  .exbig{font-size:38px;font-weight:800;letter-spacing:-.04em;line-height:1}
+  .exbig span{font-size:19px;font-weight:800;color:var(--ink-3);margin-left:2px;letter-spacing:-.02em}
+  .exside{min-width:0;flex:1}
+  .expct{font-size:13px;font-weight:800;color:var(--accent)}
+  .exhint{font-size:11.5px;color:var(--ink-2);margin-top:2px;line-height:1.45;word-break:keep-all}
+  .exprog .bar{margin-top:12px;background:rgba(255,255,255,.72)}
+  .exmini{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+  .exmini button{
+    font-size:11px;font-weight:700;color:var(--ink-2);background:rgba(255,255,255,.85);
+    padding:5px 9px;border-radius:999px;box-shadow:0 1px 4px rgba(38,50,45,.05);white-space:nowrap;
+  }
+  .exmini button b{color:var(--accent);font-weight:800;margin-left:2px;font-variant-numeric:tabular-nums}
+  .segwrap{
+    position:sticky;top:calc(env(safe-area-inset-top) + 58px);z-index:16;
+    padding:10px 0 6px;margin:0 -2px;
+    background:linear-gradient(to bottom, var(--bg) 74%, rgba(250,248,243,.55));
+  }
+  .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface-2);padding:4px;border-radius:14px}
+  .seg button{height:36px;border-radius:11px;font-size:12.5px;font-weight:800;color:var(--ink-2);letter-spacing:.01em}
+  .seg button.on{background:var(--surface);color:var(--accent);box-shadow:0 2px 8px rgba(38,50,45,.09)}
+
+  .excard{
+    background:var(--surface);border-radius:18px;border:1px solid rgba(38,50,45,.04);
+    box-shadow:var(--shadow);margin-top:10px;overflow:hidden;scroll-margin-top:124px;
+  }
+  .exhead{display:flex;align-items:center;gap:11px;width:100%;padding:13px 14px;text-align:left}
+  .exhead .no{flex:0 0 32px;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-size:13px;font-weight:800;background:var(--accent-soft);color:var(--accent)}
+  .exhead .tt{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1.3;word-break:keep-all}
+  .exhead .mm{display:block;font-size:11px;color:var(--ink-3);margin-top:3px;line-height:1.35}
+  .excnt{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--ink-3);background:var(--surface-2);padding:3px 8px;border-radius:999px;font-variant-numeric:tabular-nums}
+  .excnt.full{background:var(--accent-soft);color:var(--accent)}
+  .exhead .chev{flex:0 0 16px;color:#c9c3b5;transition:transform .18s ease}
+  .excard.open .exhead .chev{transform:rotate(90deg)}
+  .exbody{display:none;padding:0 13px 10px}
+  .excard.open .exbody{display:block}
+  .exintro{font-size:12px;color:var(--ink-2);line-height:1.55;background:var(--surface-2);border-radius:11px;padding:8px 10px;margin-bottom:2px;word-break:keep-all}
+  .exitem{display:flex;gap:10px;padding:11px 2px;border-top:1px dashed var(--line)}
+  .exchk{flex:0 0 24px;width:24px;height:24px;border-radius:8px;border:1.6px solid #cfc9ba;background:#fff;display:grid;place-items:center;margin-top:1px;transition:all .15s ease}
+  .exchk svg{opacity:0;transform:scale(.7);transition:all .15s ease}
+  .exitem.done .exchk{background:var(--accent);border-color:var(--accent)}
+  .exitem.done .exchk svg{opacity:1;transform:none}
+  .exnmrow{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap}
+  .exnmrow .nm{font-size:14px;font-weight:700;letter-spacing:-.01em;line-height:1.35;word-break:keep-all}
+  .exitem.done .exnmrow .nm{color:var(--ink-3);text-decoration:line-through;text-decoration-color:#c8c2b4}
+  .dose{font-size:10.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:2px 7px;border-radius:7px;white-space:nowrap}
+  .exitem.done .dose{color:var(--ink-3);background:var(--surface-2)}
+  .how{font-size:12.5px;color:var(--ink-2);line-height:1.6;margin-top:4px;word-break:keep-all}
+  .tip{font-size:11.5px;line-height:1.55;color:var(--amber);background:var(--amber-soft);border-radius:9px;padding:6px 9px;margin-top:6px;word-break:keep-all}
+  .tip.warn{color:var(--rose);background:var(--rose-soft)}
+
+  .bpart{background:var(--surface);border-radius:18px;border:1px solid rgba(38,50,45,.04);box-shadow:var(--shadow);margin-top:10px;overflow:hidden}
+  .bhead{display:flex;align-items:center;gap:11px;width:100%;padding:13px 14px;text-align:left}
+  .bhead .em{flex:0 0 32px;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-size:16px;background:var(--accent-soft)}
+  .bhead .tt{display:block;font-size:14px;font-weight:800;letter-spacing:-.01em;word-break:keep-all}
+  .bhead .mm{display:block;font-size:11px;color:var(--ink-3);margin-top:3px}
+  .bhead .chev{flex:0 0 16px;color:#c9c3b5;transition:transform .18s ease;margin-left:auto}
+  .bpart.open .bhead .chev{transform:rotate(90deg)}
+  .bbody{display:none;padding:0 13px 12px}
+  .bpart.open .bbody{display:block}
+  .bsub{font-size:11px;font-weight:800;letter-spacing:.02em;margin:11px 0 2px;display:flex;align-items:center;gap:6px}
+  .bsub.s{color:var(--accent)}
+  .bsub.r{color:var(--blue)}
+  .bsub i{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+  .bline{display:flex;gap:8px;align-items:baseline;padding:7px 0;border-top:1px dashed var(--line);font-size:12.5px;line-height:1.5;color:var(--ink);word-break:keep-all}
+  .bline span{margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--ink-3);white-space:nowrap;padding-left:6px}
+  .bnote{font-size:11px;color:var(--rose);line-height:1.5;margin-top:9px;background:var(--rose-soft);border-radius:9px;padding:6px 9px;word-break:keep-all}
+
+  .rulecard{background:var(--surface);border-radius:18px;border:1px solid rgba(38,50,45,.04);box-shadow:var(--shadow);padding:15px 16px;margin-top:10px;display:flex;gap:12px}
+  .rulecard .n{flex:0 0 26px;width:26px;height:26px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+  .rulecard .tt{font-size:14px;font-weight:800;letter-spacing:-.01em;word-break:keep-all}
+  .rulecard .dd{font-size:12.5px;color:var(--ink-2);line-height:1.6;margin-top:4px;word-break:keep-all}
+  .banhead{display:flex;align-items:center;gap:8px;margin:20px 4px 8px;font-size:13px;font-weight:800;color:var(--rose);letter-spacing:.02em}
+  .banbox{background:var(--rose-soft);border:1px solid rgba(180,85,63,.18);border-radius:18px;padding:14px 15px}
+  .banbox + .banbox{margin-top:10px}
+  .banbox h3{margin:0 0 7px;font-size:13px;font-weight:800;color:var(--rose);letter-spacing:-.01em;word-break:keep-all}
+  .banbox ul{margin:0;padding-left:16px}
+  .banbox li{font-size:12.5px;line-height:1.6;color:#6a4238;margin:3px 0;word-break:keep-all}
+  .banbox li b{color:var(--rose);font-weight:800}
+
   /* tabbar */
   .tabbar{
     position:fixed;left:0;right:0;bottom:0;z-index:30;
     max-width:520px;margin:0 auto;
-    display:grid;grid-template-columns:repeat(4,1fr);
+    display:grid;grid-template-columns:repeat(5,1fr);
     padding:8px 8px calc(8px + env(safe-area-inset-bottom));
     background:rgba(250,248,243,.92);
     backdrop-filter:saturate(180%) blur(16px);
@@ -310,7 +398,7 @@
     border-top:1px solid rgba(38,50,45,.06);
   }
   .tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;color:var(--ink-3);border-radius:14px;transition:color .15s ease}
-  .tab span{font-size:10.5px;font-weight:700;letter-spacing:.01em}
+  .tab span{font-size:10.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
   .tab.active{color:var(--accent)}
   .tab.active .ico{background:var(--accent-soft)}
   .tab .ico{width:36px;height:24px;border-radius:9px;display:grid;place-items:center;transition:background .15s ease}
@@ -407,6 +495,21 @@
       <div class="note" id="contactNote"></div>
     </section>
 
+    <section class="view" id="view-exercise">
+      <div class="exprog" id="exProg"></div>
+      <div class="segwrap">
+        <div class="seg" id="exSeg">
+          <button class="on" data-ex="situ">상황별</button>
+          <button data-ex="part">부위별</button>
+          <button data-ex="rule">원칙·금지</button>
+        </div>
+      </div>
+      <div class="expane" id="exPane-situ"></div>
+      <div class="expane hidden" id="exPane-part"></div>
+      <div class="expane hidden" id="exPane-rule"></div>
+      <div class="note">항목을 눌러 완료를 체크하면 오늘 진행률이 올라갑니다. 체크는 이 기기에 날짜별로 저장되고, 날짜가 바뀌면 새로 시작합니다. 통증이 생기면 바로 멈추세요.</div>
+    </section>
+
     <section class="view" id="view-office">
       <div class="office-hero">
         <img src="assets/ai-office.png" alt="호야의 3층 사무실">
@@ -418,7 +521,7 @@
       <div id="floorCards"></div>
       <div class="sec"><h2>메일 · 알림</h2><span class="aside" id="mailAside"></span></div>
       <div class="list" id="mailList"></div>
-      <div class="note">3층에서 일정을 짜고, 2층에서 메일·할 일과 영어 공부를, 1층에서 연락처와 브리핑을 맡습니다. 층을 누르면 바로 이동합니다.</div>
+      <div class="note">3층에서 일정을 짜고, 2층에서 메일·할 일과 영어 공부를, 지하 칸에서 운동을, 1층에서 연락처와 브리핑을 맡습니다. 층을 누르면 바로 이동합니다.</div>
     </section>
   </main>
 
@@ -434,6 +537,10 @@
     <button class="tab" data-tab="contacts">
       <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.8-3.6 3.7-5.6 7.2-5.6s6.4 2 7.2 5.6"/></svg></span>
       <span>연락처</span>
+    </button>
+    <button class="tab" data-tab="exercise">
+      <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 7.5v9M4 9.2v5.6M17.5 7.5v9M20 9.2v5.6M6.5 12h11"/></svg></span>
+      <span>운동</span>
     </button>
     <button class="tab" data-tab="office">
       <span class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V8.5L12 4l8 4.5V20"/><path d="M9 20v-5.5h6V20"/></svg></span>
@@ -606,6 +713,7 @@
     renderEnglish();
     renderTasks();
     renderContacts();
+    renderExercise();
     renderOffice();
     var note = $("#dataNote");
     if (D.meta && D.meta.generated_kst){
@@ -928,6 +1036,338 @@
     renderContacts(); toast("연락처에 저장했습니다");
   });
 
+  /* ---------- exercise guide (정적 데이터 · 아침 자동 갱신과 무관) ---------- */
+  var LS_EX = "hoya.exercise.v1";
+  var exDoneAll = lsGet(LS_EX, {});
+  var exOpen = {};
+  var exOpenReady = false;
+  var exMode = "situ";
+
+  var EX = [
+    { id:"morning", no:"①", short:"침대 모닝", title:"기상 직후 침대 모닝", when:"눈 뜨자마자 · 침대 위", time:"5분",
+      intro:"허리를 건드리지 않고 몸을 깨우는 3동작입니다. 밤새 뭉친 하체 순환과 붓기를 풉니다.",
+      items:[
+        { n:"전신 펌핑", dose:"30초~1분",
+          how:"천장을 보고 누워 두 손을 깍지 끼거나 위로 뻗고, 발끝과 함께 몸을 위아래로 가볍게 흔들며 순환을 깨웁니다.",
+          tip:"무릎을 완전히 펴지 말고 살짝 구부려 허리가 뜨지 않게 유지하세요." },
+        { n:"발목 펌핑 (액셀 밟기)", dose:"20~30회",
+          how:"누운 채 발끝을 몸쪽으로 당겼다가(플렉스) 앞으로 쭉 밀기(포인트)를 리듬감 있게 번갈아 반복합니다.",
+          tip:"허리에 부담이 전혀 없으면서 밤새 뭉친 종아리와 하체 붓기를 빼는 데 좋습니다." },
+        { n:"골반 와이퍼", dose:"15~20회",
+          how:"두 무릎을 세우고 발바닥을 침대에 댄 상태에서 무릎만 좌우로 자동차 와이퍼처럼 작게 살랑살랑 움직입니다.",
+          tip:"주의! 다리를 들어 올린 채 비틀면 허리에 무리가 가므로 반드시 발바닥을 대고 작게 움직이세요.", warn:true }
+      ]},
+    { id:"core", no:"②", short:"아침 코어 8단계", title:"아침 코어·근력 8단계", when:"06:40~07:10 · 매일 아침", time:"25~30분",
+      intro:"폼롤러로 몸을 풀고 코어·중둔근·허벅지를 고르게 쓰는 순서입니다. 허리는 중립으로 고정한 채 진행하세요.",
+      items:[
+        { n:"1. 폼롤러 몸 깨우기", dose:"부위별 30초",
+          how:"등 상부(날개뼈)→엉덩이(4자 다리)→종아리→발바닥 아치 순으로 천천히 굴립니다.",
+          tip:"요추(허리) 직접 굴리기 금지, 흉추까지만! 엉덩이에서 뒤로 젖히며 돌리지 마세요.", warn:true },
+        { n:"2. 기본 도수 스트레칭", dose:"좌우 5~8회",
+          how:"병원에서 배운 내밷기 내전근 스트레칭 등. 내밷기에서 한 다리를 옆으로 뻗고 엉덩이를 뒤로 천천히 밉니다.",
+          tip:"엉덩이를 뒤로 뺄 때 허리가 말리거나 꺾이지 않게 중립을 유지하세요." },
+        { n:"3. 손-무릎 밀기 (코어 켜기)", dose:"5~10초 유지 × 5회",
+          how:"네발 자세에서 고관절·무릎을 90°로 두고, 양손바닥을 허벅지 앞쪽에 댑니다. 손은 다리를 밀고 다리는 손 쪽으로 버티며 힘을 줍니다.",
+          tip:"허리가 바닥에서 뜨지 않게 아랫배를 쏙 당겨 바닥에 붙입니다." },
+        { n:"4. 데드버그", dose:"좌우 10회(총 20회) × 2~3세트",
+          how:"누워서 팔을 천장으로, 무릎은 90°로 듭니다. 오른팔을 머리 위로 내리며 왼다리를 앞으로 뻗었다가 다시 들어올립니다.",
+          tip:"다리를 낮출 때 허리가 바닥에서 뜨면 다리를 더 내리거나 무릎을 굽힌 채 발끝만 톡 짚으세요." },
+        { n:"5. 힙 브릿지 (+워킹 변형)", dose:"12~15회 × 2~3세트",
+          how:"무릎 세우고 누워 발바닥(또는 발목 세워 뒤꿈치)으로 바닥을 누르며 엉덩이를 들어 올립니다. 변형은 든 채로 한 발씩 살짝 떼기.",
+          tip:"허리 젖힘 금지! 무릎-골반-어깨가 일직선이 되는 높이까지만 올리세요.", warn:true },
+        { n:"6. 버드독", dose:"좌우 10회 × 2세트",
+          how:"네발기기에서 배에 힘을 준 채 오른팔과 왼다리를 앞뒤로 길게 뻗어 2~3초 버틴 뒤 돌아옵니다.",
+          tip:"다리를 높게 차올리면 허리가 꺾입니다. 몸통과 수평 높이로 길게만 뻗으세요." },
+        { n:"7. 사이드 클램쉘", dose:"좌우 15회 × 2세트",
+          how:"옆으로 누워 무릎을 45° 굽히고 발뒤꿈치를 붙인 채, 조개껍질 열 듯 위쪽 무릎만 천천히 벌립니다.",
+          tip:"골반이 뒤로 넘어가지 않게 고정! 특히 약한 좌측 중둔근에 집중하세요." },
+        { n:"8. 짐볼 벽스쿼트", dose:"10~12회 × 2세트",
+          how:"큰 짐볼을 날개뼈 아래~등 중앙에 대고 벽에 기대며, 발을 앞으로 뻗어 정강이가 바닥과 수직이 되게 한 뒤 얕게 앉습니다.",
+          tip:"30~45°만 앉게! 허벅지에 루프밴드 추가는 가능하지만 케틀벨 무게 추가는 금지.", warn:true }
+      ]},
+    { id:"warmup", no:"③", short:"유산소 준비 4단계", title:"유산소 전 5분 안전 준비운동", when:"운동 시작 전 · 유산소 직전", time:"5분",
+      intro:"본 유산소 전에 고관절과 발목을 풀고 몸을 데우는 4단계입니다.",
+      items:[
+        { n:"① 원레그 레이즈 (SLR)", dose:"좌우 10~15회",
+          how:"누워서 한쪽 무릎을 반드시 세우고, 반대쪽 다리만 쭉 펴서 천천히 올렸다 내립니다.",
+          tip:"양다리를 동시에 들거나 바닥에 닿기 직전 허리가 뜨면 안 됩니다." },
+        { n:"② 저충격 피치", dose:"30초~1분",
+          how:"제자리에서 점프 없이 발뒤꿈치만 가볍게 떼며 빠르게 발을 번갈아 딛고 가볍게 팔치기를 합니다.",
+          tip:"발이 바닥을 세게 때리지 않게 사뿐히 움직입니다." },
+        { n:"③ 저강도 스킵", dose:"30초",
+          how:"제자리에서 상체를 곧게 세우고 무릎을 살짝씩 번갈아 들어 올립니다.",
+          tip:"무릎 90° 금지! 45° 이하로 낮게 들고 복부에 힘 유지.", warn:true },
+        { n:"④ 의자 레그 스윙", dose:"각 10회",
+          how:"의자나 벽을 짚고 서서 한 다리를 앞뒤·좌우로 가볍게 흔들어 고관절을 풉니다.",
+          tip:"다리를 높게 차서 허리가 꺾이거나 비틀어지지 않게 작은 범위로 흔드세요." }
+      ]},
+    { id:"aerobic", no:"④", short:"본 유산소", title:"본 유산소 4종", when:"08:30~10:00 · 컨디션 따라 선택", time:"30~40분",
+      intro:"그날 상태에 맞춰 하나를 고르세요. 허리나 무릎이 불편하면 즉시 실내 자전거나 걷기로 바꿉니다.",
+      items:[
+        { n:"러닝", dose:"30분 · 케이던스 170~180",
+          how:"팔치기는 최소화하고, 상체는 허리가 아닌 발목부터 3~5°만 기울입니다. 발을 몸 앞쪽으로 멀리 내리는 오버스트라이드를 피하고, 쿠션화·안정화·낮은 아치용 인솔을 착용합니다.",
+          tip:"상체를 10° 넘게 기울이면 엉덩이가 빠지며 허리가 꺾입니다. 통증이 느껴지면 즉시 속보나 실내 자전거로 전환하세요.", warn:true },
+        { n:"실내 자전거", dose:"30~40분 가벼운 페달링",
+          how:"허리와 무릎 부담이 가장 적어 러닝 다음 날이나 컨디션이 애매할 때 최우선 선택입니다. 안장은 페달이 가장 아래로 내려갔을 때 무릎이 완전히 펴지지 않고 살짝(25~30°) 구부러지는 높이로 맞춥니다.",
+          tip:"등을 둥글게 말지 말고 가슴을 편 상태로 가볍게 돌립니다." },
+        { n:"천국의 계단", dose:"처음 5~10분 → 적응 시 15~20분 (3~4단계)", 
+          how:"발끝을 계단 안쪽에 바짝 붙여 최대한 발바닥 전체(특히 뒤꿈치)로 지그시 눌러 엉덩이 힘으로 오릅니다. 손잡이에 체중을 기대지 말고 상체를 세우며 무릎은 11자 유지.",
+          tip:"기구 발판 폭이 좁아 뒤꿈치가 1~2cm 남더라도 까치발로 뜨지 말고 닿은 뒤꿈치에 체중을 실으세요. 추천 템포 107~126 BPM 팝송.", warn:true },
+        { n:"바르게 걷기 & 실내 걷기", dose:"30~40분 빠르게 걷기",
+          how:"큰 보폭으로 성큼성큼 걷지 말고, 발뒤꿈치→발바닥→엄지발가락 순으로 구르며 엉덩이 힘으로 밉니다. 집에서 영상으로 할 때는 pt종환 저강도 유산소 / Get Fit With Rick 30분 / FitWithMinna 2마일 걷기가 안전합니다.",
+          tip:"오버스트라이드 없이 걷고, 어깨는 힘 빼고 팔은 가볍게 앞뒤로 둡니다." }
+      ]},
+    { id:"evening", no:"⑤", short:"저녁 4단계", title:"저녁 보강 & 수면 전 이완 4단계", when:"21:30~21:50 · 취침 1시간 전", time:"15~20분",
+      intro:"골반과 무릎을 받쳐 주고 잠들기 전 허리 긴장을 내리는 네 동작입니다.",
+      items:[
+        { n:"① 의자·벽 짚고 제자리 런지", dose:"좌우 10회 × 2세트",
+          how:"의자나 벽을 짚고 앞뒤로 발을 벌려 선 뒤, 상체를 세운 채 뒷무릎을 살짝 굽혔다 올립니다.",
+          tip:"앞무릎이 발끝을 넘지 않게, 앞꿈치는 들지 않고 알맨 눌러줍니다." },
+        { n:"② 무릎 댄 사이드 플랭크", dose:"좌우 20~30초 × 2세트",
+          how:"옆으로 누워 팔꿈치를 어깨 아래에 대고, 무릎을 굽혀 바닥에 댄 채 엉덩이를 들어 일직선으로 버팁니다.",
+          tip:"어깨가 으쓱하지 않게 밀어내며 옆구리·중둔근에 힘을 줍니다." },
+        { n:"③ 빠른 카프레이즈", dose:"15~20회 × 2세트",
+          how:"벽이나 의자를 가볍게 짚고 서서 발뒤꿈치를 빠르게 들어 올렸다가 천천히 내립니다.",
+          tip:"엄지발가락 아래쪽(내측 아치)에 힘을 실어 발목이 바깥으로 꺾이지 않게 합니다." },
+        { n:"④ 수면 전 수건 햄스트링", dose:"좌우 20~30초",
+          how:"누워서 반대쪽 무릎을 세우고, 수건을 발바닥에 걸어 한 다리를 천장으로 올립니다.",
+          tip:"무릎 과신전·90° 과도한 당김 금지! 허벅지 뒤가 기분 좋게 당기는 정도까지만.", warn:true }
+      ]},
+    { id:"gap", no:"⑥", short:"낮 틈새", title:"낮 틈새 운동 (앉아서 · 서서)", when:"낮 쉬는 시간 · 회사 자리", time:"한 번에 5분",
+      intro:"오래 앉아 있을 때 1~2시간마다 하나씩 골라 하면 좋습니다.",
+      items:[
+        { n:"앉아서 — 무릎 뒤 수건 누르기", dose:"좌우 10회",
+          how:"의자나 바닥에 다리를 뻗고 무릎 아래에 돌돌 말은 수건을 덴 뒤, 무릎 뒤로 수건을 지그시 5초씩 눌러 허벅지 앞쪽(대퇴사두근)을 깨웁니다.",
+          tip:"허벅지가 당기지 않게 무릎을 완전히 꽉 펴지 말고 부드럽게 힘을 줍니다." },
+        { n:"앉아서 — 시티드 레그 익스텐션", dose:"좌우 12~15회",
+          how:"의자에 바르게 앉아 한쪽 다리를 천천히 앞으로 쭉 펴 3초 버렸다 내립니다.",
+          tip:"허리가 뒤로 넘어가지 않게 등받이에 붙여 앉으세요." },
+        { n:"앉아서 — 책상 힙운동", dose:"10회 · 5초씩",
+          how:"의자 끝에 앉아 두 발과 무릎을 붙인 상태에서 엉덩이를 조이거나, 무릎 바깥쪽으로 지그시 힘을 주며 중둔근을 자극합니다.",
+          tip:"어깨는 힘 빼고 숨을 참지 않습니다." },
+        { n:"서서 — 벽 뒤꿈치 밀기", dose:"5초 × 10회",
+          how:"벽을 등지고 한 발을 뒤로 뻗어 발뒤꿈치를 벽에 대고 지그시 밀어 엉덩이에 힘을 줍니다.",
+          tip:"허리를 뒤로 젖히지 말고 골반을 중립에 둔 채 미세요.", warn:true },
+        { n:"서서 — 싱크대 엉덩이 들기 & 옆걸음", dose:"좌우 10회 · 10걸음",
+          how:"싱크대를 잡고 상체를 세운 채 다리를 옆으로 30° 정도만 들어 올리거나(어브덕션), 옆으로 걷습니다(사이드 스텝).",
+          tip:"허리에서 들어 올리지 말고 엉덩이 옆쪽 힘으로만." },
+        { n:"서서 — 킥백 앤 로우 / 제자리 스텝", dose:"좌우 10회",
+          how:"점프 없이 발을 뒤로 당기며 한 발씩 뒤로 가볍게 밉니다.",
+          tip:"다리를 뒤로 높게 차올려 허리가 꺾이지 않게 무릎만 가볍게 접으세요.", warn:true }
+      ]},
+    { id:"foam", no:"⑦", short:"폼롤러 4면", title:"폼롤러 하체 붓기 & 근육 풀기", when:"아무 때나 · 10분", time:"부위별 30초",
+      intro:"굴릴 곳과 피할 곳을 구분해서 4면만 풉니다.",
+      items:[
+        { n:"흉추 (등 상부)", dose:"30초",
+          how:"날개뼈 아래~등 위쪽에 대고 깍지 끼 목을 받친 뒤 가볍게 위아래로 굴립니다.",
+          tip:"허리(요추)까지 내려가지 않기!", warn:true },
+        { n:"엉덩이 · 중둔근", dose:"좌우 30초",
+          how:"폼롤러 위에 앉아 한 발목을 반대 무릎 위에 올리고(4자 다리), 올린 쪽 엉덩이 옆면을 체중 실어 굴립니다.",
+          tip:"웨이브베개를 허리 밑에 대고 무릎 흔들기 금지 (천골·엉덩이 아래만 가능).", warn:true },
+        { n:"허벅지 4면 (하체 붓기 루틴)", dose:"부위별 30초",
+          how:"앞쪽: 팔꿈치 플랭크 자세로 아랫배에 힘을 꽉 주고 굴리기. 안쪽·뒤쪽·바깥쪽(IT밴드): 체중을 폼롤러에 분산해 부드럽게 굴리기.",
+          tip:"복부 힘 풀고 허리를 아래로 꺾은 채 앞허벅지 굴리기 금지. 무릎 관절 직접 누르기 금지.", warn:true },
+        { n:"종아리 & 발바닥", dose:"좌우 30초",
+          how:"의자나 매트에 앉아 다리를 앞으로 뻗고 폼롤러 위에 종아리를 올려 좌우로 비비듯 굴립니다. 발바닥 아치는 서서 폼롤러 밟기.",
+          tip:"무릎을 완전히 꼬아 오금에 도구를 끼워 넣는 자세 금지 (무릎 압박 큼).", warn:true }
+      ]}
+  ];
+
+  var EX_PART = [
+    { id:"p-waist", em:"🧘", nm:"허리 · 코어", sub:"전방전위증 · 척추 안정화",
+      note:"허리를 뒤로 젖히는 신전 운동은 금지입니다. 중립 고정 코어만.",
+      strong:[["손-무릎 서로 밀기","5~10초 × 5회"],["데드버그","좌우 10회 × 2~3세트"],["버드독","좌우 10회 × 2세트"],["무릎 댄 사이드 플랭크","20~30초 × 2세트"],["원레그 레이즈 SLR","반대 무릎 세우고"]],
+      relax:[["침대 골반 와이퍼","발바닥 대고 작게"],["내밷기 내전근 스트레칭","허리 중립 유지"],["전신 펌핑","무릎 살짝 굽히고"]] },
+    { id:"p-hip", em:"🍑", nm:"엉덩이 · 중둔근", sub:"좌측 중둔근 보강 · 골반 낙하 방지",
+      note:"골반이 뒤로 넘어가지 않게 고정하고 약한 좌측에 집중합니다.",
+      strong:[["사이드 클램쉘","좌우 15회 × 2세트"],["힙 브릿지 · 브릿지 워킹","일직선까지만"],["싱크대 옆으로 다리 들기 · 옆걸음","좌우 10회"],["벽 뒤꿈치 밀기","5초 × 10회"],["책상 앉아서 하는 힙운동","10회"]],
+      relax:[["4자 다리 중둔근 폼롤러 풀기","좌우 30초"],["엉덩이 아래쪽 폼롤러 이완","30초"],["의자 레그 스윙","작은 범위로 가볍게"]] },
+    { id:"p-leg", em:"🦵", nm:"허벅지 · 무릎", sub:"무릎 통증 예방 · 하체 순환",
+      note:"무릎은 11자, 30~45° 얕은 각도까지만. 무릎 관절 직접 압박은 금지.",
+      strong:[["큰 짐볼 벽스쿼트","10~12회 × 2세트 (30~45°)"],["의자·벽 짚고 얕은 제자리 런지","좌우 10회 × 2세트"],["무릎 뒤 수건 누르기","5초 × 10회"],["시티드 레그 익스텐션","좌우 12~15회"],["실내 자전거","안장 높이 맞춰 30~40분"],["천국의 계단","발바닥 전체 꾹 누르기"]],
+      relax:[["수건 햄스트링 스트레칭","반대 무릎 세우기"],["허벅지 4면 폼롤러","앞쪽은 복부 힘! 관절 누르기 금지"],["내밷기 내전근 스트레칭","좌우 5~8회"]] },
+    { id:"p-calf", em:"🦶", nm:"종아리 · 발바닥", sub:"낮은 아치 · 하체 붓기 해소",
+      note:"발바닥 전체로 디디는 감각을 유지하고 까치발 뜀은 금지.",
+      strong:[["빠른 카프레이즈","엄지발가락 아래쪽 힘"],["저충격 피치 · 제자리 스텝","무릎 낮게, 점프 없이"],["바르게 걷기","오버스트라이드 없이 굴리기"]],
+      relax:[["앉아서 다리 뻗고 종아리 폼롤러 굴리기","좌우 30초"],["발목 펌핑 (액셀 밟기)","20~30회"],["서서 발바닥 아치 폼롤러·볼 굴리기","좌우 30초"]] }
+  ];
+
+  var EX_RULE = [
+    { n:"1", t:"허리 중립 고정", d:"전방전위증은 허리를 뒤로 젖히거나(과신전) 비틀면 신경 통로가 좁아집니다. 항상 아랫배에 힘을 살짝 주고 허리를 꺾지 않습니다." },
+    { n:"2", t:"무릎은 11자, 깊이보다 정렬", d:"무릎을 깊게 굽히거나 앞꿈치에만 체중을 싣지 말고, 정강이 수직·얕은 각도(30~45°)를 지킵니다." },
+    { n:"3", t:"반동 · 점프 금지", d:"수직 충격과 빠른 반동은 척추와 무릎에 바로 누적됩니다. 모든 동작은 천천히, 통제하면서 합니다." },
+    { n:"4", t:"내 강도 기준", d:"운동 중 붓지 않고, 다음 날 아침 일어났을 때 허리·무릎이 더 뻐근하지 않은 범위가 내게 맞는 강도입니다." }
+  ];
+
+  var EX_BAN = [
+    { h:"허리 과신전 · 비틀기", items:["<b>코브라 자세</b>(허리 뒤로 젖히기), <b>윗몸일으키기</b>(크런치·오두리 롤링)","<b>SNPE 그루기 시리즈</b>","요추(허리)에 폼롤러·웨이브베개 대고 굴리거나 무릎 좌우 흔들기","<b>힙쓰러스트</b>"] },
+    { h:"수직 충격 · 무릎 과부하", items:["<b>포고점프·줄넘기·버피·점핑보드</b>","뛰는 계단 운동(<b>까치발 앞꿈치 지지</b>)","<b>하이 니</b>(무릎 90° 이상 들기)","<b>무릎 관절 직접</b> 폼롤러 누르기"] },
+    { h:"고중량 · 고반복 하체", items:["<b>무거운 데드리프트</b> · 케틀벨 스쿼트 · 원레그 데드리프트","<b>백런지</b> · 불가리안 스플릿 스쿼트","<b>맨몸 스쿼트 30회</b> · 런지 15회 같은 고반복"] }
+  ];
+
+  function exByDate(){ return exDoneAll[todayStr()] || {}; }
+  function exOn(id){ return !!exByDate()[id]; }
+  function exTotals(){
+    var tot = 0, done = 0, per = [];
+    EX.forEach(function(r){
+      var n = r.items.length, d = 0;
+      r.items.forEach(function(it, i){ if (exOn(r.id + "-" + (i + 1))) d++; });
+      tot += n; done += d;
+      per.push({ id:r.id, short:r.short, n:n, d:d });
+    });
+    return { tot:tot, done:done, per:per };
+  }
+  function exRoutineCount(rid){
+    var r = null; EX.forEach(function(x){ if (x.id === rid) r = x; });
+    if (!r) return { d:0, n:0 };
+    var d = 0; r.items.forEach(function(it, i){ if (exOn(rid + "-" + (i + 1))) d++; });
+    return { d:d, n:r.items.length };
+  }
+  function exToggle(id){
+    var t = todayStr(), day = exDoneAll[t] || {};
+    if (day[id]) delete day[id]; else day[id] = 1;
+    exDoneAll[t] = day;
+    var keys = Object.keys(exDoneAll).sort();
+    while (keys.length > 60) { delete exDoneAll[keys.shift()]; }
+    lsSet(LS_EX, exDoneAll);
+    var rid = id.slice(0, id.lastIndexOf("-"));
+    var row = document.querySelector('.exitem[data-x="' + id + '"]');
+    if (row) row.classList.toggle("done", exOn(id));
+    var c = exRoutineCount(rid);
+    var badge = document.querySelector('.excnt[data-cnt="' + rid + '"]');
+    if (badge){ badge.textContent = c.d + "/" + c.n; badge.classList.toggle("full", c.d === c.n); }
+    renderExProg();
+    renderOffice();
+  }
+  function exDefaultOpen(){
+    var n = kstNow(), h = n.getHours() + n.getMinutes() / 60;
+    if (h < 7) return "morning";
+    if (h < 8) return "core";
+    if (h < 11) return "aerobic";
+    if (h < 18) return "gap";
+    return "evening";
+  }
+  function renderExProg(){
+    var t = exTotals(), d = parseYmd(todayStr());
+    var pct = t.tot ? Math.round(t.done / t.tot * 100) : 0;
+    var hint = t.done === 0 ? "첫 동작부터 가볍게 시작해 보세요"
+      : (t.done === t.tot ? "오늘 루틴을 모두 마쳤어요 👏" : "체크한 만큼 진행률이 올라갑니다");
+    var html = '<div class="exlab">오늘의 운동<span class="dotsep"></span>' + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + WD[d.getDay()] + "요일</div>";
+    html += '<div class="exrow"><div class="exbig num">' + t.done + '<span>/' + t.tot + '</span></div>' +
+      '<div class="exside"><div class="expct">' + pct + '% 완료</div><div class="exhint">' + hint + "</div></div></div>";
+    html += '<div class="bar"><i style="width:' + pct + '%"></i></div>';
+    html += '<div class="exmini">' + t.per.map(function(p){
+      return '<button data-jump="' + p.id + '">' + esc(p.short) + '<b>' + p.d + "/" + p.n + "</b></button>";
+    }).join("") + "</div>";
+    var el = $("#exProg");
+    el.innerHTML = html;
+    el.querySelectorAll("[data-jump]").forEach(function(b){
+      b.addEventListener("click", function(){
+        exMode = "situ"; paintExSeg();
+        var id = b.getAttribute("data-jump");
+        exOpen[id] = true;
+        $("#exPane-situ").innerHTML = exSituHTML();
+        var card = document.querySelector('.excard[data-routine="' + id + '"]');
+        if (card) setTimeout(function(){ card.scrollIntoView({ behavior:"smooth", block:"start" }); }, 60);
+      });
+    });
+  }
+  function exSituHTML(){
+    return EX.map(function(r){
+      var c = exRoutineCount(r.id);
+      return '<div class="excard' + (exOpen[r.id] ? " open" : "") + '" data-routine="' + r.id + '">' +
+        '<button class="exhead">' +
+          '<span class="no">' + r.no + "</span>" +
+          '<span style="min-width:0;flex:1"><span class="tt">' + esc(r.title) + "</span>" +
+          '<span class="mm">' + esc(r.when) + " · " + esc(r.time) + "</span></span>" +
+          '<span class="excnt' + (c.d === c.n ? " full" : "") + '" data-cnt="' + r.id + '">' + c.d + "/" + c.n + "</span>" +
+          '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>' +
+        "</button>" +
+        '<div class="exbody">' + (r.intro ? '<div class="exintro">' + esc(r.intro) + "</div>" : "") +
+          r.items.map(function(it, i){
+            var id = r.id + "-" + (i + 1);
+            return '<div class="exitem' + (exOn(id) ? " done" : "") + '" data-x="' + id + '">' +
+              '<button class="exchk" aria-label="완료 체크"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button>' +
+              '<div style="min-width:0;flex:1"><div class="exnmrow"><span class="nm">' + esc(it.n) + "</span>" +
+              (it.dose ? '<span class="dose">' + esc(it.dose) + "</span>" : "") + "</div>" +
+              (it.how ? '<div class="how">' + esc(it.how) + "</div>" : "") +
+              (it.tip ? '<div class="tip' + (it.warn ? " warn" : "") + '">' + esc(it.tip) + "</div>" : "") +
+              "</div></div>";
+          }).join("") +
+        "</div></div>";
+    }).join("");
+  }
+  function exPartHTML(){
+    return EX_PART.map(function(p){
+      var strong = p.strong.map(function(x){ return '<div class="bline"><span>' + esc(x[0]) + "</span><span>" + esc(x[1]) + "</span></div>"; }).join("");
+      var relax = p.relax.map(function(x){ return '<div class="bline"><span>' + esc(x[0]) + "</span><span>" + esc(x[1]) + "</span></div>"; }).join("");
+      return '<div class="bpart' + (exOpen[p.id] ? " open" : "") + '" data-part="' + p.id + '">' +
+        '<button class="bhead"><span class="em">' + p.em + "</span>" +
+          '<span style="min-width:0;flex:1"><span class="tt">' + esc(p.nm) + '</span><span class="mm">' + esc(p.sub) + "</span></span>" +
+          '<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>' +
+        "</button>" +
+        '<div class="bbody">' +
+          '<div class="bsub s"><i></i>근력 강화 (키우기)</div>' + strong +
+          '<div class="bsub r"><i></i>이완 · 스트레칭 (풀어주기)</div>' + relax +
+          (p.note ? '<div class="bnote">' + esc(p.note) + "</div>" : "") +
+        "</div></div>";
+    }).join("");
+  }
+  function exRuleHTML(){
+    var h = EX_RULE.map(function(r){
+      return '<div class="rulecard"><div class="n">' + r.n + '</div><div style="min-width:0"><div class="tt">' + esc(r.t) + '</div><div class="dd">' + esc(r.d) + "</div></div></div>";
+    }).join("");
+    h += '<div class="banhead">⛔ 절대 피해야 할 금지 동작</div>';
+    h += EX_BAN.map(function(b){
+      return '<div class="banbox"><h3>' + esc(b.h) + "</h3><ul>" + b.items.map(function(x){ return "<li>" + x + "</li>"; }).join("") + "</ul></div>";
+    }).join("");
+    h += '<div class="note" style="margin-top:12px">2026-12-04 정리한 맞춤 가이드 기준입니다. 통증이 생기면 즉시 멈추고 정형외과·물리치료 선생님과 상담하세요.</div>';
+    return h;
+  }
+  function paintExSeg(){
+    $$("#exSeg button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-ex") === exMode); });
+    ["situ", "part", "rule"].forEach(function(k){
+      var el = $("#exPane-" + k);
+      if (el) el.classList.toggle("hidden", k !== exMode);
+    });
+  }
+  function renderExercise(){
+    if (!exOpenReady){ exOpen[exDefaultOpen()] = true; exOpenReady = true; }
+    renderExProg();
+    $("#exPane-situ").innerHTML = exSituHTML();
+    $("#exPane-part").innerHTML = exPartHTML();
+    $("#exPane-rule").innerHTML = exRuleHTML();
+    paintExSeg();
+  }
+  $("#exSeg").addEventListener("click", function(ev){
+    var b = ev.target.closest("button[data-ex]"); if (!b) return;
+    exMode = b.getAttribute("data-ex");
+    paintExSeg();
+    window.scrollTo({ top:0, behavior:"smooth" });
+  });
+  $("#exPane-situ").addEventListener("click", function(ev){
+    var chk = ev.target.closest(".exchk");
+    if (chk){
+      var row = chk.closest(".exitem");
+      if (row) exToggle(row.getAttribute("data-x"));
+      return;
+    }
+    var head = ev.target.closest(".exhead");
+    if (head){
+      var card = head.parentNode;
+      var rid = card.getAttribute("data-routine");
+      exOpen[rid] = !exOpen[rid];
+      card.classList.toggle("open", !!exOpen[rid]);
+    }
+  });
+  $("#exPane-part").addEventListener("click", function(ev){
+    var head = ev.target.closest(".bhead"); if (!head) return;
+    var card = head.parentNode;
+    var pid = card.getAttribute("data-part");
+    exOpen[pid] = !exOpen[pid];
+    card.classList.toggle("open", !!exOpen[pid]);
+  });
+
   /* office */
   function renderOffice(){
     if (!D) return;
@@ -942,6 +1382,8 @@
     var enText = te ? ("오늘의 영어 <b>" + (te.lesson && te.article ? "강의+TED" : (te.lesson ? "강의" : "TED 강연")) + "</b>" +
       ((enSt.lesson && enSt.article) ? " · 완료" : " · 남아 있음")) : "오늘의 영어를 준비 중";
     $("#officeSub").textContent = "3층에서 오늘을 준비합니다";
+    var exT = exTotals();
+    var exCore = exRoutineCount("core");
     var cards = [
       { cls:"f3", tag:"3F", nm:"일정·기획실", href:"today",
         me:"오늘 일정 <b>" + evs.length + "건</b>" + (next ? " · 다음 " + mdw(next.date) + " " + esc(next.title).slice(0,18) : " · 예정된 일정 없음") },
@@ -949,6 +1391,8 @@
         me:"남은 할 일 <b>" + open + "건</b> / 전체 " + total + "건 · 알림 메일 " + mail.length + "건" },
       { cls:"fe", tag:"2F", nm:"🇬🇧 영어 학습실", href:"today", anchor:"#engSec",
         me:enText },
+      { cls:"fb", tag:"B1", nm:"🏋️ 운동 가이드", href:"exercise",
+        me:"오늘 운동 <b>" + exT.done + "/" + exT.tot + "</b> 완료 · 아침 코어 " + exCore.d + "/" + exCore.n },
       { cls:"fc", tag:"1F", nm:"📞 연락처 데스크", href:"contacts",
         me:((D.contacts||[]).length + contacts.length) ? ("연락처 <b>" + ((D.contacts||[]).length + contacts.length) + "명</b> · 바로 전화") : "연락처 탭으로 바로 이동" },
       { cls:"f1", tag:"1F", nm:"브리핑 라운지", href:"today",
