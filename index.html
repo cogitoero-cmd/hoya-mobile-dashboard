@@ -386,6 +386,18 @@
   .banbox li{font-size:12.5px;line-height:1.6;color:#6a4238;margin:3px 0;word-break:keep-all}
   .banbox li b{color:var(--rose);font-weight:800}
 
+  /* ---------- 동작 그림 ---------- */
+  .exart{
+    display:block;width:100%;margin-top:9px;border-radius:13px;overflow:hidden;
+    background:#f7f5ef;border:1px solid rgba(38,50,45,.05);position:relative;padding:0;
+  }
+  .exart img{display:block;width:100%;height:auto}
+  .exart .zoom{
+    position:absolute;right:8px;bottom:8px;background:rgba(31,37,35,.72);color:#fff;
+    font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:999px;letter-spacing:.01em;
+  }
+  .exitem .exart{margin-top:9px}
+
   /* ---------- 그림표 · 영상 링크 ---------- */
   .exic{flex:0 0 auto;width:22px;height:22px;border-radius:7px;background:var(--surface-2);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--ink-2);line-height:1}
   .exlinks{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
@@ -420,7 +432,7 @@
     font-size:17px;font-weight:800;display:grid;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.35);
   }
   .lightbox .lbtitle{color:#fff;font-size:13px;font-weight:700;text-align:center;padding:16px 60px 10px}
-  .lightbox img{display:block;width:100%;height:auto}
+  .lightbox img{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
   .lightbox .lbhint{color:rgba(255,255,255,.6);font-size:11px;text-align:center;padding:10px 24px calc(24px + env(safe-area-inset-bottom))}
 
   /* tabbar */
@@ -1109,8 +1121,8 @@
         { n:"1. 폼롤러 몸 깨우기", dose:"부위별 30초",
           how:"등 상부(날개뼈)→엉덩이(4자 다리)→종아리→발바닥 아치 순으로 천천히 굴립니다.",
           tip:"요추(허리) 직접 굴리기 금지, 흉추까지만! 엉덩이에서 뒤로 젖히며 돌리지 마세요.", warn:true },
-        { n:"2. 기본 도수 스트레칭", dose:"좌우 5~8회",
-          how:"병원에서 배운 내밷기 내전근 스트레칭 등. 내밷기에서 한 다리를 옆으로 뻗고 엉덩이를 뒤로 천천히 밉니다.",
+        { n:"2. 도수 스트레칭 (고관절·내전근)", dose:"좌우 5~8회",
+          how:"네발 자세에서 한 다리를 뒤로 뻗어 고관절 앞쪽과 안쪽을 늘립니다. 내밷기 내전근 스트레칭도 함께 합니다.",
           tip:"엉덩이를 뒤로 뺄 때 허리가 말리거나 꺾이지 않게 중립을 유지하세요." },
         { n:"3. 손-무릎 밀기 (코어 켜기)", dose:"5~10초 유지 × 5회",
           how:"네발 자세에서 고관절·무릎을 90°로 두고, 양손바닥을 허벅지 앞쪽에 댑니다. 손은 다리를 밀고 다리는 손 쪽으로 버티며 힘을 줍니다.",
@@ -1274,6 +1286,31 @@
     "foam-3":[["묘니쌤 하체 붓기 4면", "https://www.youtube.com/@myo_nny"]],
     "foam-4":[["묘니쌤 하체 붓기 4면", "https://www.youtube.com/@myo_nny"]]
   };
+
+  var EX_IMG = {
+    "morning-1":"assets/ex_morning-1.jpg","morning-2":"assets/ex_morning-2.jpg","morning-3":"assets/ex_morning-3.jpg",
+    "core-1":"assets/ex_core-1.jpg","core-2":"assets/ex_core-2.jpg","core-3":"assets/ex_core-3.jpg",
+    "core-4":"assets/ex_core-4.jpg","core-5":"assets/ex_core-5.jpg","core-6":"assets/ex_core-6.jpg",
+    "core-7":"assets/ex_core-7.jpg","core-8":"assets/ex_core-8.jpg",
+    "warmup-1":"assets/ex_warmup-1.jpg","warmup-2":"assets/ex_warmup-2.jpg",
+    "warmup-3":"assets/ex_warmup-3.jpg","warmup-4":"assets/ex_warmup-4.jpg",
+    "aerobic-1":"assets/ex_aerobic-1.jpg","aerobic-2":"assets/ex_aerobic-2.jpg",
+    "aerobic-3":"assets/ex_aerobic-3.jpg","aerobic-4":"assets/ex_aerobic-4.jpg",
+    "evening-1":"assets/ex_evening-1.jpg","evening-2":"assets/ex_evening-2.jpg",
+    "evening-3":"assets/ex_evening-3.jpg","evening-4":"assets/ex_evening-4.jpg",
+    "gap-1":"assets/ex_gap-1.jpg","gap-2":"assets/ex_gap-2.jpg",
+    "gap-4":"assets/ex_gap-4.jpg","gap-5":"assets/ex_gap-5.jpg","gap-6":"assets/ex_gap-6.jpg",
+    "foam-1":"assets/ex_foam-1.jpg","foam-2":"assets/ex_foam-2.jpg",
+    "foam-3":"assets/ex_foam-3.jpg","foam-4":"assets/ex_foam-4.jpg"
+  };
+  function exImg(rid, i, it){
+    var url = EX_IMG[rid + "-" + (i + 1)];
+    if (!url) return "";
+    var t = it.n;
+    return '<button class="exart" data-zoom="' + url + '" data-zoomtitle="' + esc(t) + '">' +
+      '<img src="' + url + '" loading="lazy" alt="' + esc(t) + ' 자세 그림">' +
+      '<span class="zoom">크게 보기</span></button>';
+  }
   function exIc(rid, i, it){ return it.ic || EX_ICON[rid + "-" + (i + 1)] || String(i + 1); }
   function exLinks(rid, i, it){
     var id = rid + "-" + (i + 1), out = "";
@@ -1409,6 +1446,7 @@
               '<button class="exchk" aria-label="완료 체크"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button>' +
               '<div style="min-width:0;flex:1"><div class="exnmrow"><span class="exic">' + esc(exIc(r.id, i, it)) + '</span><span class="nm">' + esc(it.n) + "</span>" +
               (it.dose ? '<span class="dose">' + esc(it.dose) + "</span>" : "") + "</div>" +
+              exImg(r.id, i, it) +
               (it.how ? '<div class="how">' + esc(it.how) + "</div>" : "") +
               (it.tip ? '<div class="tip' + (it.warn ? " warn" : "") + '">' + esc(it.tip) + "</div>" : "") +
               exLinks(r.id, i, it) +
@@ -1476,6 +1514,16 @@
     if (e.key === "Escape" && !$("#exLight").classList.contains("hidden")) closeSheet();
   });
   document.addEventListener("click", function(ev){
+    var z = ev.target.closest("[data-zoom]");
+    if (z){
+      ev.preventDefault();
+      $("#exLightTitle").textContent = z.getAttribute("data-zoomtitle") || "";
+      $("#exLightImg").src = z.getAttribute("data-zoom");
+      $("#exLight").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      $("#exLight").scrollTop = 0;
+      return;
+    }
     var b = ev.target.closest("[data-sheet]");
     if (!b) return;
     openSheet(b.getAttribute("data-sheet"));
