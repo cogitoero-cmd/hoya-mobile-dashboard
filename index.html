@@ -391,7 +391,7 @@
     display:block;width:100%;margin-top:9px;border-radius:13px;overflow:hidden;
     background:#f7f5ef;border:1px solid rgba(38,50,45,.05);position:relative;padding:0;
   }
-  .exart img{display:block;width:100%;height:auto}
+  .exart img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#fff}
   .exart .zoom{
     position:absolute;right:8px;bottom:8px;background:rgba(31,37,35,.72);color:#fff;
     font-size:10.5px;font-weight:700;padding:4px 8px;border-radius:999px;letter-spacing:.01em;
@@ -1308,7 +1308,7 @@
     if (!url) return "";
     var t = it.n;
     return '<button class="exart" data-zoom="' + url + '" data-zoomtitle="' + esc(t) + '">' +
-      '<img src="' + url + '" loading="lazy" alt="' + esc(t) + ' 자세 그림">' +
+      '<img src="' + url + '?v=3" loading="lazy" alt="' + esc(t) + ' 자세 그림">' +
       '<span class="zoom">크게 보기</span></button>';
   }
   function exIc(rid, i, it){ return it.ic || EX_ICON[rid + "-" + (i + 1)] || String(i + 1); }
@@ -1444,7 +1444,7 @@
             var id = r.id + "-" + (i + 1);
             return '<div class="exitem' + (exOn(id) ? " done" : "") + '" data-x="' + id + '">' +
               '<button class="exchk" aria-label="완료 체크"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button>' +
-              '<div style="min-width:0;flex:1"><div class="exnmrow"><span class="exic">' + esc(exIc(r.id, i, it)) + '</span><span class="nm">' + esc(it.n) + "</span>" +
+              '<div style="min-width:0;flex:1"><div class="exnmrow"><span class="exic">' + esc(exIc(r.id, i, it)) + '</span><span class="nm">' + esc(it.n.replace(/^\d+\.\s*/, "")) + "</span>" +
               (it.dose ? '<span class="dose">' + esc(it.dose) + "</span>" : "") + "</div>" +
               exImg(r.id, i, it) +
               (it.how ? '<div class="how">' + esc(it.how) + "</div>" : "") +
