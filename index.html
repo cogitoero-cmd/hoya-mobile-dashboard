@@ -259,6 +259,16 @@
 
   /* ---------- today english ---------- */
   #engSec{scroll-margin-top:78px}
+  /* 지난 영어 복습 — 날짜 전환 */
+  .eng-days{display:flex;align-items:center;gap:7px}
+  .eng-days .nav{flex:0 0 34px;width:34px;height:34px;padding:0;border-radius:12px;border:1px solid rgba(38,50,45,.08);background:var(--surface);color:var(--ink-2);font-size:17px;font-weight:800;line-height:1;display:grid;place-items:center;font-family:inherit}
+  .eng-days .nav:active{transform:scale(.96)}
+  .eng-days .nav[disabled]{opacity:.3}
+  .eng-days .selwrap{flex:1;position:relative;min-width:0}
+  .eng-days select{appearance:none;-webkit-appearance:none;width:100%;height:34px;border-radius:12px;border:1px solid rgba(38,50,45,.08);background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:800;letter-spacing:-.01em;padding:0 26px 0 12px;font-family:inherit;box-shadow:var(--shadow)}
+  .eng-days .selwrap::after{content:"▾";position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:9px;color:var(--ink-3);pointer-events:none}
+  .eng-days .cnt{font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap}
+  .eng-days + .eng-card{margin-top:12px}
   .eng-sec{margin-top:18px}
   .eng-card{position:relative;background:var(--surface);border-radius:22px;padding:16px 16px 14px;box-shadow:var(--shadow);border:1px solid rgba(38,50,45,.04);overflow:hidden}
   .eng-card + .eng-card{margin-top:12px}
@@ -872,26 +882,80 @@
   }
 
   /* today english */
-  function enState(){ return engDone[todayStr()] || {}; }
+  var engDate = null;   /* 지금 보고 있는 영어 날짜(복습용) */
+  function engDays(){
+    var list = (D && D.english_history && D.english_history.length) ? D.english_history.slice()
+             : ((D && D.today_english) ? [D.today_english] : []);
+    return list.filter(function(x){ return x && x.date; })
+      .sort(function(a,b){ return a.date < b.date ? 1 : -1; });
+  }
+  function engDayLabel(d){
+    var t = todayStr(), dd = dayDiff(d, t);
+    if (d === t) return "오늘 · " + mdw(d);
+    if (dd === 1) return "어제 · " + mdw(d);
+    if (dd === 2) return "그제 · " + mdw(d);
+    return mdw(d) + " 기록";
+  }
+  function enState(d){ return engDone[d || engDate || todayStr()] || {}; }
   function toggleEn(kind){
-    var t = todayStr(), d = engDone[t] || {};
+    var t = engDate || todayStr(), d = engDone[t] || {};
     d[kind] = !d[kind];
     engDone[t] = d;
     lsSet(LS_EN, engDone);
     renderEnglish();
     renderOffice();
   }
+  function bindEngDays(wrap, days){
+    var sel = wrap.querySelector("#engDateSel");
+    if (sel){
+      sel.addEventListener("change", function(){ engDate = sel.value; renderEnglish(); });
+    }
+    var dates = days.map(function(x){ return x.date; });
+    wrap.querySelectorAll("[data-engstep]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var i = dates.indexOf(engDate) + parseInt(b.getAttribute("data-engstep"), 10);
+        if (i < 0 || i >= dates.length) return;
+        engDate = dates[i];
+        renderEnglish();
+      });
+    });
+  }
   function renderEnglish(){
     var wrap = $("#engWrap"), aside = $("#engAside");
     if (!wrap) return;
-    var te = (D && D.today_english) ? D.today_english : null;
     var today = todayStr();
-    if (!te || te.date !== today){
+    var days = engDays();
+    var dates = days.map(function(x){ return x.date; });
+    if (!engDate || dates.indexOf(engDate) < 0){
+      engDate = (dates.indexOf(today) >= 0) ? today : (dates.length ? dates[0] : today);
+    }
+    /* 날짜 전환 (지난 영어 복습) */
+    var bar = "";
+    if (days.length){
+      var idx = dates.indexOf(engDate);
+      var opts = days.map(function(x){
+        return '<option value="' + esc(x.date) + '"' + (x.date === engDate ? " selected" : "") + ">" + esc(engDayLabel(x.date)) + "</option>";
+      }).join("");
+      bar = '<div class="eng-days">' +
+        '<button class="nav" data-engstep="1" aria-label="이전 날짜"' + (idx >= days.length - 1 ? " disabled" : "") + ">\u2039</button>" +
+        '<div class="selwrap"><select id="engDateSel" aria-label="영어 복습 날짜">' + opts + "</select></div>" +
+        '<button class="nav" data-engstep="-1" aria-label="다음 날짜"' + (idx <= 0 ? " disabled" : "") + ">\u203a</button>" +
+        '<span class="cnt">' + (engDate === today ? days.length + "일 기록" : "복습 중") + "</span>" +
+        "</div>";
+    }
+    var te = null;
+    for (var i = 0; i < days.length; i++){ if (days[i].date === engDate) te = days[i]; }
+    if (!te){
       aside.textContent = "";
-      wrap.innerHTML = '<div class="empty"><b>오늘의 영어를 준비 중이에요</b>강의와 TED 강연은 매일 아침 새로 채워집니다.</div>';
+      wrap.innerHTML = bar + '<div class="empty"><b>오늘의 영어를 준비 중이에요</b>강의와 TED 강연은 매일 아침 새로 채워집니다.</div>';
+      bindEngDays(wrap, days);
       return;
     }
-    var st = enState(), html = "";
+    var isToday = engDate === today;
+    var dayTag = isToday ? "오늘의 " : md(engDate) + " ";
+    var doneLesson = isToday ? "오늘 완료" : "복습 완료";
+    var doneArt = isToday ? "완료" : "복습";
+    var st = enState(engDate), html = "";
     var lesson = te.lesson, art = te.article;
 
     if (lesson){
@@ -900,7 +964,7 @@
           (x.ex ? '<span class="ex">' + esc(x.ex) + "</span>" : "") + "</li>";
       }).join("");
       html += '<div class="eng-card' + (st.lesson ? " done" : "") + '" id="engLesson">' +
-        '<div class="eng-top"><span class="eng-kind">① 오늘의 빨모쌤 강의</span><span class="eng-when"><span class="eng-badge-done">완료</span>' +
+        '<div class="eng-top"><span class="eng-kind">① ' + esc(dayTag) + '빨모쌤 강의</span><span class="eng-when"><span class="eng-badge-done">완료</span>' +
         (lesson.duration ? esc(lesson.duration) : "") + "</span></div>" +
         '<a class="eng-title" href="' + esc(lesson.url) + '" target="_blank" rel="noopener">' + esc(lesson.title) + "</a>" +
         '<div class="eng-meta"><span>' + esc(lesson.channel || "라이브 아카데미") + " · " + esc(lesson.speaker || "빨모쌤") + "</span>" +
@@ -908,7 +972,7 @@
         '<ul class="eng-exps">' + exps + "</ul>" +
         '<div class="eng-actions">' +
         '<a class="eng-go" href="' + esc(lesson.url) + '" target="_blank" rel="noopener">▶ 영상 보러가기</a>' +
-        '<button class="eng-btn' + (st.lesson ? " on" : "") + '" data-endone="lesson">' + (st.lesson ? "✓ 완료" : "오늘 완료") + "</button>" +
+        '<button class="eng-btn' + (st.lesson ? " on" : "") + '" data-endone="lesson">' + (st.lesson ? "✓ 완료" : doneLesson) + "</button>" +
         "</div></div>";
     }
 
@@ -924,7 +988,7 @@
           (x.ex ? '<span class="ex">' + esc(x.ex) + "</span>" : "") + "</li>";
       }).join("");
       html += '<div class="eng-card art' + (st.article ? " done" : "") + '" id="engArticle">' +
-        '<div class="eng-top"><span class="eng-kind art">② 오늘의 TED 강연</span><span class="eng-when"><span class="eng-badge-done">완료</span>약 ' + (art.reading_min || 10) + "분</span></div>" +
+        '<div class="eng-top"><span class="eng-kind art">② ' + esc(dayTag) + 'TED 강연</span><span class="eng-when"><span class="eng-badge-done">완료</span>약 ' + (art.reading_min || 10) + "분</span></div>" +
         '<a class="eng-title" href="' + esc(art.url) + '" target="_blank" rel="noopener">' + esc(art.title_en) + "</a>" +
         (art.title_ko ? '<div class="eng-sub">' + esc(art.title_ko) + "</div>" : "") +
         '<div class="eng-meta"><span>' + esc(art.source) + (art.section ? " · " + esc(art.section) : "") + "</span>" +
@@ -938,12 +1002,13 @@
         '<div class="eng-actions">' +
         '<a class="eng-go" href="' + esc(art.url) + '" target="_blank" rel="noopener">🎬 TED 영상으로 듣기</a>' +
         '<button class="eng-btn ghost" data-ko="1">해석</button>' +
-        '<button class="eng-btn' + (st.article ? " on" : "") + '" data-endone="article">' + (st.article ? "✓" : "완료") + "</button>" +
+        '<button class="eng-btn' + (st.article ? " on" : "") + '" data-endone="article">' + (st.article ? "✓" : doneArt) + "</button>" +
         "</div></div>";
     }
 
-    wrap.innerHTML = html;
+    wrap.innerHTML = bar + html;
     aside.textContent = (lesson && art) ? "강의 + TED" : (lesson ? "강의" : (art ? "TED 강연" : ""));
+    bindEngDays(wrap, days);
 
     wrap.querySelectorAll("[data-endone]").forEach(function(b){
       b.addEventListener("click", function(){ toggleEn(b.getAttribute("data-endone")); });
@@ -1587,7 +1652,7 @@
     var total = allTasks().length;
     var mail = (D.mail||[]);
     var te = (D.today_english && D.today_english.date === today) ? D.today_english : null;
-    var enSt = enState();
+    var enSt = enState(today);
     var enText = te ? ("오늘의 영어 <b>" + (te.lesson && te.article ? "강의+TED" : (te.lesson ? "강의" : "TED 강연")) + "</b>" +
       ((enSt.lesson && enSt.article) ? " · 완료" : " · 남아 있음")) : "오늘의 영어를 준비 중";
     $("#officeSub").textContent = "3층에서 오늘을 준비합니다";
